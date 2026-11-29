@@ -1,0 +1,13 @@
+{
+  "name": "blog-psicologia-crianza",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:all": "node build.mjs --all"
+  },
+  "dependencies": {
+    "marked": "^15.0.0"
+  }
+}

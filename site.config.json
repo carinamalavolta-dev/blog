@@ -1,0 +1,22 @@
+{
+  "siteName": "Crianza, Mente y Aprendizaje",
+  "tagline": "Psicología, Psicopedagogía y Coaching para familias que acompañan neurodivergencia, dislexia, TDAH y desafíos escolares.",
+  "siteUrl": "https://carinamalavolta-dev.github.io/blog",
+  "basePath": "/blog",
+  "language": "es",
+  "author": {
+    "name": "Lic. Prof. Psicopedagoga Carina Malavolta",
+    "credentials": "Psicopedagogía · Psicología · Coaching Familiar",
+    "bio": "Licenciada y Profesora en Psicopedagogía. Acompaño a madres, padres y escuelas a comprender la conducta y el aprendizaje desde una mirada integral (clínica, emocional y pedagógica) con estrategias claras y basadas en evidencia.",
+    "url": "https://carinamalavolta-dev.github.io/blog/#firma"
+  },
+  "contact": {
+    "whatsappNumber": "5491168295601",
+    "whatsappDisplay": "+54 11 6829 5601",
+    "defaultMessage": "Hola Carina, leí tu blog y quiero consultar por una entrevista inicial."
+  },
+  "social": {
+    "instagram": "@_palabrasradiantes_",
+    "tiktok": "@_palabrasradiantes_"
+  }
+}

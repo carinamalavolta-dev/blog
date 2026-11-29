@@ -1,0 +1,32 @@
+---
+title: "Burnout parental y dificultades escolares: cómo detectar el agotamiento antes de colapsar"
+slug: "burnout-parental-dificultades-escolares"
+pubDate: "2026-11-28"
+category: "Psicología y Crianza"
+coverImage: "/img/01-burnout-parental.svg"
+coverAlt: "Esquema visual: 3 señales tempranas de burnout parental y cómo bajar la sobrecarga diaria."
+resourceTitle: "Checklist de Evaluación: Dislexia y Burnout Parental"
+resourcePreview: "1) ¿Sentís agotamiento físico o mental apenas empieza el día escolar? · 2) ¿Las tardes de tarea terminan en discusiones frecuentes? · 3) ¿Sentís que cumplís con lo operativo en piloto automático? (Incluye escala de puntaje y plan de acción en la guía completa)."
+summary: "El burnout parental ocurre cuando las demandas cotidianas de crianza, tareas y gestión escolar superan de forma sostenida los recursos emocionales de madres y padres. Detectarlo a tiempo permite intervenir con límites claros y apoyos reales."
+faqs:
+  - q: "¿Qué diferencia al cansancio normal del burnout parental?"
+    a: "El cansancio normal mejora con una noche de descanso o un fin de semana tranquilo; el burnout parental incluye agotamiento emocional crónico, distanciamiento afectivo y sensación de ineficacia que no desaparece durmiendo."
+  - q: "¿Por qué es más frecuente en familias con hijos con dislexia o TDAH?"
+    a: "Porque a la crianza habitual se suman la mediación constante con la escuela, las tareas interminables y la sobrecarga cognitiva de sostener la regulación emocional del niño."
+---
+
+Cuando acompañamos a un hijo con dislexia, TDAH o desafíos escolares, el desgaste rara vez aparece de golpe: se acumula en silencio entre cuadernos incompletos, llamados del colegio y la sensación permanente de no llegar a todo.
+
+## Señales tempranas de alerta en casa
+
+Desde la psicología clínica y el acompañamiento familiar, hay tres indicadores claros de que el estrés dejó de ser pasajero:
+
+1. **Agotamiento al despertar:** la sensación de que el día ya pesa antes de empezar las rutinas escolares.
+2. **Irritabilidad desproporcionada ante errores pequeños:** explotar por un lápiz perdido o una consigna sin copiar suele ser un síntoma de saturación, no falta de paciencia.
+3. **Piloto automático afectivo:** cumplir con lo operativo (viandas, turnos, mochilas) sintiendo desconexión emocional.
+
+## Qué cambiar esta semana desde la psicopedagogía y el coaching
+
+- **Recortar la jornada de tareas en casa:** si una actividad lleva más de 30–40 minutos de conflicto, el problema no es falta de esfuerzo; requiere ajuste de estrategia o diálogo con la escuela.
+- **Separar tu rol de madre/padre del rol de docente particular:** proteger el vínculo en casa es prioritario para la autoestima del niño.
+- **Medir tu nivel de carga actual:** antes de sumar nuevas exigencias, evaluá en qué punto estás hoy con la vista previa del checklist al pie de este artículo.
