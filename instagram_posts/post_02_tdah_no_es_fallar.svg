@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <radialGradient id="paper2" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#f5ecd9"/>
+      <stop offset="100%" stop-color="#e7d7ba"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#paper2)"/>
+  <rect x="44" y="44" width="992" height="1262" rx="18" fill="none" stroke="#c8b698" stroke-width="2" opacity="0.6"/>
+
+  <!-- Titular -->
+  <text x="540" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="800" fill="#1b1b1b">Esto NO es falta de voluntad</text>
+  <text x="540" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#5a4e3c">TDAH y funciones ejecutivas en casa</text>
+
+  <!-- Línea divisoria -->
+  <line x1="540" y1="295" x2="540" y2="1030" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Izquierda: ovillo enredado -->
+  <text x="290" y="345" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" fill="#a8322d">Orden larga y verbal</text>
+  <g transform="translate(150, 410)" stroke="#1b1b1b" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M140,140 C80,60 220,40 170,130 C120,210 40,120 110,80 C190,40 240,160 150,200 C70,230 50,110 130,110 C210,110 190,220 100,180 C40,150 90,50 180,90" stroke-width="4.5"/>
+    <circle cx="140" cy="140" r="95" stroke-dasharray="8 8" stroke="#a8322d" stroke-width="2.5"/>
+  </g>
+  <text x="290" y="745" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#2c2c2c">"Ordená tu cuarto, buscá</text>
+  <text x="290" y="783" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#2c2c2c">la carpeta y sentate</text>
+  <text x="290" y="821" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#2c2c2c">a estudiar ya mismo."</text>
+  <text x="290" y="895" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#a8322d">Resultado: bloqueo</text>
+  <text x="290" y="932" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#a8322d">y desgaste mutuo.</text>
+
+  <!-- Derecha: 3 pasos ordenados -->
+  <text x="790" y="345" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" fill="#2c5f5d">Andamiaje visual</text>
+  <g transform="translate(640, 420)" stroke="#1b1b1b" stroke-width="4" fill="#fbf6eb" stroke-linecap="round">
+    <rect x="20" y="20" width="260" height="58" rx="12"/>
+    <circle cx="55" cy="49" r="14" fill="#2c5f5d" stroke="none"/>
+    <text x="55" y="55" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#fff" stroke="none">1</text>
+    <line x1="85" y1="49" x2="245" y2="49" stroke="#1b1b1b"/>
+
+    <rect x="20" y="102" width="260" height="58" rx="12"/>
+    <circle cx="55" cy="131" r="14" fill="#2c5f5d" stroke="none"/>
+    <text x="55" y="137" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#fff" stroke="none">2</text>
+    <line x1="85" y1="131" x2="245" y2="131" stroke="#1b1b1b"/>
+
+    <rect x="20" y="184" width="260" height="58" rx="12"/>
+    <circle cx="55" cy="213" r="14" fill="#d49b35" stroke="none"/>
+    <text x="55" y="219" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#fff" stroke="none">3</text>
+    <line x1="85" y1="213" x2="215" y2="213" stroke="#1b1b1b"/>
+  </g>
+  <text x="790" y="745" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#2c2c2c">1 paso visible por vez,</text>
+  <text x="790" y="783" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#2c2c2c">temporizador a la vista</text>
+  <text x="790" y="821" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#2c2c2c">y arranque acompañado.</text>
+  <text x="790" y="895" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#2c5f5d">Resultado: autonomía</text>
+  <text x="790" y="932" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#2c5f5d">paso a paso.</text>
+
+  <!-- Cierre -->
+  <rect x="110" y="1065" width="860" height="110" rx="16" fill="#2c5f5d"/>
+  <text x="540" y="1115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" fill="#ffffff">Externalizar el orden libera la mente del niño</text>
+  <text x="540" y="1152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#e2efee">y baja la tensión de madres, padres y hermanos.</text>
+
+  <!-- Firma -->
+  <text x="540" y="1255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#5a4e3c">@_palabrasradiantes_ · Lic. Prof. Psicopedagoga Carina Malavolta</text>
+</svg>

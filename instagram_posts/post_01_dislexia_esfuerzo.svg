@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#f5ecd9"/>
+      <stop offset="100%" stop-color="#e7d7ba"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#paper)"/>
+  <rect x="44" y="44" width="992" height="1262" rx="18" fill="none" stroke="#c8b698" stroke-width="2" opacity="0.6"/>
+
+  <!-- Titular superior -->
+  <text x="540" y="165" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="800" fill="#1b1b1b">Lo que ves vs. lo que pasa</text>
+  <text x="540" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#5a4e3c">Cuando acompañamos la dislexia con mirada psicopedagógica</text>
+
+  <!-- Línea divisoria central -->
+  <line x1="540" y1="300" x2="540" y2="1120" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Columna Izquierda -->
+  <text x="290" y="345" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#1b1b1b">Afuera parece</text>
+  <text x="290" y="390" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#a8322d">"se distrae rápido"</text>
+
+  <!-- Ilustración izquierda: cuaderno y caracol tranquilo -->
+  <g transform="translate(150, 480)" stroke="#1b1b1b" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="30" y="160" width="220" height="150" rx="8" fill="#fbf6eb"/>
+    <line x1="140" y1="160" x2="140" y2="310"/>
+    <line x1="55" y1="200" x2="115" y2="200"/>
+    <line x1="55" y1="230" x2="115" y2="230"/>
+    <line x1="165" y1="200" x2="225" y2="200"/>
+    <line x1="165" y1="230" x2="225" y2="230"/>
+    <!-- Reloj pequeño arriba -->
+    <circle cx="140" cy="80" r="46" fill="#fbf6eb"/>
+    <line x1="140" y1="80" x2="140" y2="52"/>
+    <line x1="140" y1="80" x2="162" y2="92"/>
+  </g>
+  <text x="290" y="885" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" fill="#2c2c2c">Tarda más en leer</text>
+  <text x="290" y="925" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" fill="#2c2c2c">y cierra el cuaderno</text>
+  <text x="290" y="965" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" fill="#2c2c2c">antes de terminar.</text>
+
+  <!-- Columna Derecha -->
+  <text x="790" y="345" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#1b1b1b">Por dentro está</text>
+  <text x="790" y="390" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#2c5f5d">haciendo el triple</text>
+
+  <!-- Ilustración derecha: cerebro/montaña subiendo con paso firme -->
+  <g transform="translate(650, 480)" stroke="#1b1b1b" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 20 290 Q 90 190 140 210 T 260 90" stroke="#2c5f5d" stroke-width="6"/>
+    <circle cx="260" cy="90" r="14" fill="#d49b35" stroke="#1b1b1b"/>
+    <!-- Escalonado de esfuerzo -->
+    <path d="M 40 290 L 40 265 L 80 265 L 80 235 L 120 235 L 120 205 L 160 205"/>
+    <circle cx="155" cy="145" r="16" fill="#fbf6eb"/>
+    <line x1="155" y1="161" x2="155" y2="195"/>
+    <line x1="155" y1="175" x2="135" y2="188"/>
+    <line x1="155" y1="175" x2="178" y2="168"/>
+  </g>
+  <text x="790" y="885" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" fill="#2c2c2c">Su cerebro trabaja el</text>
+  <text x="790" y="925" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" fill="#2c2c2c">triple para decodificar</text>
+  <text x="790" y="965" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" fill="#2c2c2c">cada palabra.</text>
+
+  <!-- Cierre positivo -->
+  <rect x="110" y="1065" width="860" height="110" rx="16" fill="#2c5f5d"/>
+  <text x="540" y="1115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" fill="#ffffff">Entender cómo aprende cuida su autoestima</text>
+  <text x="540" y="1152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#e2efee">y devuelve calma a toda la familia.</text>
+
+  <!-- Firma -->
+  <text x="540" y="1255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#5a4e3c">@_palabrasradiantes_ · Lic. Prof. Psicopedagoga Carina Malavolta</text>
+</svg>

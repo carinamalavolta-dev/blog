@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <rect width="1080" height="1350" fill="#f3f7f8"/>
+  <rect x="44" y="44" width="992" height="1262" rx="18" fill="none" stroke="#d0dde0" stroke-width="2"/>
+
+  <!-- Titular superior estilo trazo manual -->
+  <text x="540" y="165" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="800" fill="#1b1b1b">SI HOY EL DÍA PESÓ DEMÁS,</text>
+  <text x="540" y="225" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="600" fill="#2c5f5d">cuidar a tu familia también es cuidarte vos.</text>
+
+  <!-- Ilustración central: libro abierto con nube de estrés a la izquierda y figura pasando la página -->
+  <g transform="translate(140, 310)" stroke="#1b1b1b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Nube de sobrecarga izquierda -->
+    <path d="M230,360 C120,330 90,200 180,150 C140,70 280,30 330,110 C400,40 500,120 450,210 C510,270 430,360 350,360" fill="#1b1b1b" opacity="0.08"/>
+    <path d="M250,350 C150,310 170,180 260,170 C210,100 320,70 350,150 C420,100 470,210 380,250 C430,310 330,360 280,320 C220,280 290,190 340,220" stroke-width="4.5"/>
+    <!-- Libro abierto -->
+    <path d="M60,390 L390,390 L390,415 L60,415 Z" fill="#ffffff"/>
+    <path d="M390,390 L720,390 L720,415 L390,415 Z" fill="#ffffff"/>
+    <!-- Página levantándose -->
+    <path d="M390,390 Q460,220 620,170 L645,215 Q495,260 390,390 Z" fill="#ffffff"/>
+    <!-- Persona empujando la página hacia adelante -->
+    <circle cx="565" cy="245" r="22" fill="#2c5f5d" stroke="#1b1b1b"/>
+    <path d="M565,267 L555,335 L525,388 M555,335 L595,388 M560,285 L520,245 M560,285 L590,235" stroke-width="7"/>
+  </g>
+
+  <!-- Texto inferior -->
+  <text x="540" y="875" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="800" fill="#1b1b1b">PASÁ PÁGINA SIN CULPA.</text>
+  <text x="540" y="945" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="29" fill="#374151">No tenés que resolver toda la semana hoy.</text>
+  <text x="540" y="990" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="29" fill="#374151">Mañana empiezan de nuevo, juntos y con más aire.</text>
+
+  <!-- Cierre -->
+  <rect x="130" y="1065" width="820" height="105" rx="16" fill="#2c5f5d"/>
+  <text x="540" y="1112" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">¿Sentís desgaste con las tareas o rutinas en casa?</text>
+  <text x="540" y="1148" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#e2efee">Escribime "GUÍA" y te paso el Checklist de Burnout Parental.</text>
+
+  <!-- Firma -->
+  <text x="540" y="1255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#2c5f5d">@_palabrasradiantes_ · Lic. Prof. Psicopedagoga Carina Malavolta</text>
+</svg>
