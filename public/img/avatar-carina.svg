@@ -1,5 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
-  <rect width="240" height="240" rx="120" fill="#F3EADF"/>
-  <circle cx="120" cy="120" r="108" fill="none" stroke="#A5543F" stroke-width="2.5" opacity="0.5"/>
-  <text x="120" y="136" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" letter-spacing="2" fill="#1F3A4A">CM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280">
+  <defs>
+    <radialGradient id="warmBg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FBF7F1"/>
+      <stop offset="100%" stop-color="#F3EADF"/>
+    </radialGradient>
+  </defs>
+  <!-- Círculo base cálido -->
+  <circle cx="140" cy="140" r="136" fill="url(#warmBg)"/>
+  <!-- Doble aro delicado -->
+  <circle cx="140" cy="140" r="124" fill="none" stroke="#E6DCCF" stroke-width="2"/>
+  <circle cx="140" cy="140" r="115" fill="none" stroke="#A5543F" stroke-width="1.4" stroke-dasharray="3 5" opacity="0.65"/>
+
+  <!-- Ramita botánica superior sutil (crecimiento y cuidado) -->
+  <g fill="none" stroke="#A5543F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 66 C140 52, 140 46, 140 42"/>
+    <path d="M140 58 C128 54, 122 46, 125 39 C133 40, 138 48, 140 58 Z" fill="#F8E9E3"/>
+    <path d="M140 58 C152 54, 158 46, 155 39 C147 40, 142 48, 140 58 Z" fill="#F8E9E3"/>
+  </g>
+
+  <!-- Monograma editorial CM entrelazado con elegancia -->
+  <text x="140" y="164" text-anchor="middle" font-family="'Lora', Georgia, 'Times New Roman', serif" font-size="78" font-weight="500" letter-spacing="2" fill="#1F3A4A">CM</text>
+
+  <!-- Libro abierto / ondas suaves al pie -->
+  <g fill="none" stroke="#A5543F" stroke-width="2.2" stroke-linecap="round">
+    <path d="M92 198 Q116 188 140 198 Q164 188 188 198"/>
+    <path d="M104 208 Q122 201 140 208 Q158 201 176 208" stroke="#1F3A4A" stroke-width="1.5" opacity="0.45"/>
+  </g>
 </svg>

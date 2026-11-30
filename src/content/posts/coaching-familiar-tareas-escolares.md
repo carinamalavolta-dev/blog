@@ -2,6 +2,8 @@
 title: "Coaching familiar y tareas escolares: 3 acuerdos para dejar de pelear todas las tardes"
 published: 2026-11-23
 description: "Las peleas diarias por la tarea dañan el vínculo familiar y no mejoran el rendimiento académico. Establecer un horario acotado, un espacio predecible y un canal claro con el docente transforma las tardes en casa."
+image: "/img/cover-05-coaching-tareas.png"
+coverAlt: "3 acuerdos prácticos de coaching familiar para acompañar la tarea escolar sin peleas."
 tags: ["Coaching Familiar", "Tareas Escolares", "Vínculo"]
 category: "Coaching Familiar"
 faqs:
