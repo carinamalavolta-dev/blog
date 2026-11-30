@@ -2,7 +2,7 @@
 import { profileConfig } from "../../config";
 import EditorialLayout from "../../layouts/EditorialLayout.astro";
 import { getSortedPosts } from "../../utils/content-utils";
-import { formatDateToYYYYMMDD } from "../../utils/date-utils";
+import { formatDateLongEs, formatDateToYYYYMMDD } from "../../utils/date-utils";
 import { slugify } from "../../utils/slugify";
 import { getPostUrlBySlug, url } from "../../utils/url-utils";
 
@@ -18,9 +18,11 @@ const { entry } = Astro.props;
 const { Content } = await entry.render();
 const faqs = entry.data.faqs || [];
 
-const waGuideUrl = `https://wa.me/5491168295601?text=${encodeURIComponent(`Hola Carina, leí "${entry.data.title}" y quiero recibir la guía completa: ${entry.data.resourceTitle || ""}.`)}`;
+const waGuideUrl = `https://wa.me/5491168295601?text=${encodeURIComponent(`Hola Carina, leí "${entry.data.title}" y quiero recibir la guía completa.`)}`;
 const waConsultUrl = `https://wa.me/5491168295601?text=${encodeURIComponent(`Hola Carina, leí "${entry.data.title}" y me gustaría consultar por una entrevista inicial.`)}`;
 const pdfUrl = url("/recursos/Checklist_Dislexia_Burnout_Parental.pdf");
+const avatarJpgUrl = url("/img/avatar-carina.jpg");
+const avatarFallbackUrl = url("/img/avatar-carina.svg");
 
 const jsonLdGraph: Record<string, unknown>[] = [
 	{
@@ -62,34 +64,34 @@ const jsonLd = {
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 
-  <article>
+  <article class="article-column">
     <div class="meta-line" style="margin-top: 0;">
-      <a href={url(`/categorias/${slugify(entry.data.category || "General")}/`)} style="color: var(--muted);">
+      <a href={url(`/categorias/${slugify(entry.data.category || "General")}/`)} style="color: var(--slate); font-weight: 700;">
         {entry.data.category || "Psicopedagogía"}
       </a>
-      &nbsp;|&nbsp; Lic. Carina Malavolta &nbsp;|&nbsp; {formatDateToYYYYMMDD(entry.data.published)}
+      &nbsp;·&nbsp; Por Lic. Carina Malavolta &nbsp;·&nbsp; {formatDateLongEs(entry.data.published)}
       {entry.data.resourceTitle && <span style="margin-left: 8px; color: var(--coral);">· 📎 Incluye guía gratuita</span>}
     </div>
 
-    <h1 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 2.08rem; line-height: 1.25; margin: 8px 0 18px; color: var(--slate);">
+    <h1 style="font-size: 2.1rem; line-height: 1.25; margin: 10px 0 20px; color: var(--slate);">
       {entry.data.title}
     </h1>
 
     {entry.data.description && (
-      <p style="font-size: 1.12rem; line-height: 1.65; color: #555e6b; border-left: 3px solid var(--coral); padding-left: 16px; margin: 0 0 24px;">
+      <p style="font-size: 1.12rem; line-height: 1.68; color: var(--text-body); background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; margin: 0 0 28px;">
         {entry.data.description}
       </p>
     )}
 
     {entry.data.image && (
-      <figure style="margin: 0 0 28px;">
+      <figure style="margin: 0 0 32px;">
         <img
           src={entry.data.image.startsWith("/") ? url(entry.data.image) : entry.data.image}
           alt={entry.data.coverAlt || entry.data.title}
-          style="width: 100%; height: auto; display: block; border: 1px solid var(--border); background: #faf8f5;"
+          class="media-frame"
         />
         {entry.data.coverAlt && (
-          <figcaption style="font-size: 0.82rem; color: var(--muted); margin-top: 8px; text-align: center;">
+          <figcaption style="font-size: 0.9rem; color: var(--muted); margin-top: 10px; text-align: center;">
             {entry.data.coverAlt}
           </figcaption>
         )}
@@ -101,8 +103,8 @@ const jsonLd = {
     </div>
 
     {(entry.data.tags || []).length > 0 && (
-      <div style="margin: 24px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
-        <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-right: 6px;">Temas:</span>
+      <div style="margin: 28px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <span style="font-size: 0.92rem; font-weight: 700; color: var(--muted); margin-right: 4px;">Temas:</span>
         {entry.data.tags.map((tag) => (
           <a class="tag-pill" href={url(`/temas/${slugify(tag)}/`)}>{tag}</a>
         ))}
@@ -111,24 +113,24 @@ const jsonLd = {
 
     {entry.data.resourceTitle && (
       <div class="lead-capture">
-        <div style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.18rem; color: var(--slate); margin-bottom: 8px;">
-          📎 {entry.data.resourceTitle}
-        </div>
-        <p style="font-size: 0.9rem; color: var(--muted); margin: 0 0 12px;">Vista previa del recurso (primera parte):</p>
-        <div style="border: 1px dashed var(--coral); background: #ffffff; padding: 14px 16px; font-size: 0.94rem; color: var(--text-body); margin-bottom: 16px;">
+        <h2 style="font-size: 1.3rem; color: var(--slate); margin: 0 0 8px;">
+          Guía gratuita: Cuando ayudar con el colegio duele
+        </h2>
+        <p style="font-size: 0.95rem; color: var(--muted); margin: 0 0 12px;">Vista previa del recurso:</p>
+        <div style="border: 1px solid var(--border); border-radius: 12px; background: #ffffff; padding: 16px 18px; font-size: 0.96rem; color: var(--text-body); margin-bottom: 18px;">
           {entry.data.resourcePreview}
         </div>
-        <p style="font-size: 0.94rem; font-weight: 600; color: var(--slate); margin: 0;">
+        <p style="font-size: 0.98rem; font-weight: 600; color: var(--slate); margin: 0;">
           Ingresá tu email para acceder a la guía completa (o pedímela directo por WhatsApp):
         </p>
-        <form class="js-lead-form" data-pdf={pdfUrl} data-guide={entry.data.resourceTitle}>
+        <form class="js-lead-form" data-pdf={pdfUrl} data-guide="Guía gratuita: Cuando ayudar con el colegio duele">
           <div class="lead-form-row">
             <input type="email" required class="lead-input" placeholder="Tu correo electrónico..." aria-label="Correo electrónico" />
-            <button type="submit" class="cta-coral">Recibir guía completa</button>
+            <button type="submit" class="cta-outline" style="background: #ffffff;">Recibir guía completa</button>
           </div>
-          <div class="js-lead-msg" style="display:none; margin-top:12px; font-size:0.9rem; color:var(--slate); background:#fff; border:1px solid var(--coral); padding:10px 14px;"></div>
+          <div class="js-lead-msg" style="display:none; margin-top:14px; font-size:0.95rem; color:var(--slate); background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 16px;"></div>
         </form>
-        <div style="margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.84rem;">
+        <div style="margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem;">
           <a href={waGuideUrl} target="_blank" rel="noopener" style="font-weight: 700;">
             Pedir guía completa por WhatsApp →
           </a>
@@ -138,15 +140,15 @@ const jsonLd = {
     )}
 
     {faqs.length > 0 && (
-      <section style="margin: 34px 0;">
-        <h2 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.35rem; color: var(--slate); margin: 0 0 16px;">
+      <section style="margin: 38px 0;">
+        <h2 style="font-size: 1.4rem; color: var(--slate); margin: 0 0 18px;">
           Preguntas frecuentes
         </h2>
-        <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
           {faqs.map((f) => (
-            <div style="border: 1px solid var(--border); padding: 16px 18px;">
+            <div style="border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); padding: 18px 20px;">
               <div style="font-weight: 700; color: var(--slate); margin-bottom: 6px;">{f.q}</div>
-              <p style="margin: 0; font-size: 0.95rem; color: var(--text-body);">{f.a}</p>
+              <p style="margin: 0; font-size: 0.98rem; color: var(--text-body);">{f.a}</p>
             </div>
           ))}
         </div>
@@ -155,14 +157,20 @@ const jsonLd = {
 
     <hr class="divider" />
 
-    <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
-      <img src={url("/img/avatar-carina.svg")} alt={profileConfig.name} style="width: 68px; height: 68px; border-radius: 999px;" />
+    <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;">
+      <img
+        src={avatarJpgUrl}
+        onerror={`this.onerror=null;this.src='${avatarFallbackUrl}';`}
+        data-avatar-fallback="true"
+        alt={profileConfig.name}
+        style="width: 76px; height: 76px; border-radius: 999px; object-fit: cover; border: 2px solid var(--border);"
+      />
       <div style="flex: 1; min-width: 240px;">
-        <div style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.05rem; color: var(--slate);">
+        <div style="font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: 1.12rem; color: var(--slate);">
           {profileConfig.name}
         </div>
-        <div class="meta-line" style="margin: 2px 0 8px;">Psicopedagogía · Psicología · Coaching Familiar · @lapsicopecientifica</div>
-        <p style="margin: 0 0 12px; font-size: 0.92rem; color: var(--text-body);">{profileConfig.bio}</p>
+        <div class="meta-line" style="margin: 4px 0 10px;">Psicopedagogía · Psicología · Coaching familiar · @lapsicopecientifica</div>
+        <p style="margin: 0 0 16px; font-size: 0.96rem; color: var(--text-body);">{profileConfig.bio}</p>
         <a href={waConsultUrl} target="_blank" rel="noopener" class="cta-coral">
           Consultar por entrevista inicial
         </a>
@@ -170,7 +178,7 @@ const jsonLd = {
     </div>
 
     {(entry.data.nextSlug || entry.data.prevSlug) && (
-      <div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; font-weight: 600;">
+      <div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 0.96rem; font-weight: 700;">
         <div>
           {entry.data.nextSlug && (
             <a href={getPostUrlBySlug(entry.data.nextSlug)}>← {entry.data.nextTitle}</a>

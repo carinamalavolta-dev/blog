@@ -1,7 +1,7 @@
 ---
 import EditorialLayout from "../../layouts/EditorialLayout.astro";
 import { getSortedPosts } from "../../utils/content-utils";
-import { formatDateToYYYYMMDD } from "../../utils/date-utils";
+import { formatDateLongEs } from "../../utils/date-utils";
 import { slugify } from "../../utils/slugify";
 import { getPostUrlBySlug, url } from "../../utils/url-utils";
 
@@ -34,26 +34,26 @@ const { categoryName, posts } = Astro.props;
   activeNav="archive"
 >
   <div class="meta-line" style="margin-top: 0;">Categoría</div>
-  <h1 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.95rem; color: var(--slate); margin: 4px 0 24px;">
+  <h1 style="font-size: 1.95rem; color: var(--slate); margin: 4px 0 28px;">
     {categoryName}
   </h1>
 
-  <div style="display: flex; flex-direction: column; gap: 24px;">
+  <div style="display: flex; flex-direction: column; gap: 26px;">
     {posts.map((post) => (
-      <article style="border-bottom: 1px solid var(--border); padding-bottom: 22px;">
-        <div class="meta-line" style="margin: 0 0 4px;">
-          {formatDateToYYYYMMDD(post.data.published)}
+      <article style="border-bottom: 1px solid var(--border); padding-bottom: 24px;">
+        <div class="meta-line" style="margin: 0 0 6px;">
+          {formatDateLongEs(post.data.published)}
           {post.data.resourceTitle && <span style="margin-left: 8px; color: var(--coral);">· 📎 Incluye guía gratuita</span>}
         </div>
-        <h2 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.32rem; margin: 0 0 6px;">
+        <h2 style="font-size: 1.35rem; margin: 0 0 8px;">
           <a href={getPostUrlBySlug(post.slug)} style="color: var(--slate);">{post.data.title}</a>
         </h2>
-        <p style="margin: 0; font-size: 0.95rem; color: var(--text-body);">{post.data.description}</p>
+        <p style="margin: 0; font-size: 0.98rem; color: var(--text-body);">{post.data.description}</p>
       </article>
     ))}
   </div>
 
-  <div style="margin-top: 28px;">
-    <a href={url("/archive/")} style="font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">← Ver todas las publicaciones</a>
+  <div style="margin-top: 32px;">
+    <a href={url("/archive/")} class="text-link-cta">← Ver todas las publicaciones</a>
   </div>
 </EditorialLayout>

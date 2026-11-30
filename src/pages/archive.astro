@@ -1,31 +1,31 @@
 ---
 import EditorialLayout from "../layouts/EditorialLayout.astro";
 import { getSortedPosts } from "../utils/content-utils";
-import { formatDateToYYYYMMDD } from "../utils/date-utils";
+import { formatDateLongEs } from "../utils/date-utils";
 import { getPostUrlBySlug } from "../utils/url-utils";
 
 const posts = await getSortedPosts();
 ---
 
 <EditorialLayout title="Publicaciones" activeNav="archive">
-  <h1 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.9rem; color: var(--slate); margin: 0 0 8px;">
+  <h1 style="font-size: 1.95rem; color: var(--slate); margin: 0 0 8px;">
     Todas las publicaciones
   </h1>
-  <p style="color: var(--muted); font-size: 0.95rem; margin: 0 0 28px;">
-    Artículos publicados semanalmente sobre psicopedagogía, dislexia, TDAH y crianza.
+  <p style="color: var(--muted); font-size: 1rem; margin: 0 0 32px;">
+    Artículos semanales sobre psicopedagogía, dislexia, TDAH y crianza.
   </p>
 
-  <div style="display: flex; flex-direction: column; gap: 22px;">
+  <div style="display: flex; flex-direction: column; gap: 26px;">
     {posts.map((post) => (
-      <article style="border-bottom: 1px solid var(--border); padding-bottom: 20px;">
-        <div class="meta-line" style="margin: 0 0 4px;">
-          {formatDateToYYYYMMDD(post.data.published)} &nbsp;|&nbsp; {post.data.category || "Psicopedagogía"}
+      <article style="border-bottom: 1px solid var(--border); padding-bottom: 24px;">
+        <div class="meta-line" style="margin: 0 0 6px;">
+          {formatDateLongEs(post.data.published)} &nbsp;·&nbsp; {post.data.category || "Psicopedagogía"}
           {post.data.resourceTitle && <span style="margin-left: 8px; color: var(--coral);">· 📎 Incluye guía gratuita</span>}
         </div>
-        <h2 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.3rem; margin: 0 0 6px;">
+        <h2 style="font-size: 1.35rem; margin: 0 0 8px;">
           <a href={getPostUrlBySlug(post.slug)} style="color: var(--slate);">{post.data.title}</a>
         </h2>
-        <p style="margin: 0; font-size: 0.94rem; color: var(--text-body);">{post.data.description}</p>
+        <p style="margin: 0; font-size: 0.98rem; color: var(--text-body);">{post.data.description}</p>
       </article>
     ))}
   </div>

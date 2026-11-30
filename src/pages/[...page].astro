@@ -3,7 +3,7 @@ import type { GetStaticPaths } from "astro";
 import { PAGE_SIZE } from "../constants/constants";
 import EditorialLayout from "../layouts/EditorialLayout.astro";
 import { getSortedPosts } from "../utils/content-utils";
-import { formatDateToYYYYMMDD } from "../utils/date-utils";
+import { formatDateLongEs } from "../utils/date-utils";
 import { slugify } from "../utils/slugify";
 import { getPostUrlBySlug, url } from "../utils/url-utils";
 
@@ -20,26 +20,30 @@ const restPosts = posts.slice(1);
 const waConsultUrl =
 	"https://wa.me/5491168295601?text=Hola%20Carina,%20vengo%20de%20tu%20blog%20y%20quiero%20consultar%20por%20una%20entrevista%20inicial.";
 const waGuideHomeUrl =
-	"https://wa.me/5491168295601?text=Hola%20Carina,%20quiero%20recibir%20la%20gu%C3%ADa%20gratuita%20de%20Burnout%20Parental%20y%20Dislexia.";
+	"https://wa.me/5491168295601?text=Hola%20Carina,%20quiero%20recibir%20la%20gu%C3%ADa%20gratuita%20Cuando%20ayudar%20con%20el%20colegio%20duele.";
 const pdfUrl = url("/recursos/Checklist_Dislexia_Burnout_Parental.pdf");
+const avatarJpgUrl = url("/img/avatar-carina.jpg");
+const avatarFallbackUrl = url("/img/avatar-carina.svg");
 ---
 
 <EditorialLayout activeNav="home">
-  <!-- Bloque Hero de presentación -->
+  <!-- Recuadro cálido de presentación (único botón sólido principal) -->
   <section class="hero-intro" aria-label="Presentación profesional">
     <img
-      src={url("/img/avatar-carina.svg")}
+      src={avatarJpgUrl}
+      onerror={`this.onerror=null;this.src='${avatarFallbackUrl}';`}
+      data-avatar-fallback="true"
       alt="Carina Malavolta"
-      style="width: 78px; height: 78px; border-radius: 999px; flex-shrink: 0;"
+      class="hero-avatar"
     />
     <div>
-      <h2 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.35rem; line-height: 1.3; margin: 0 0 8px; color: var(--slate);">
+      <h2 style="font-size: 1.45rem; margin: 0 0 10px; color: var(--slate);">
         Acompaño a familias en el aprendizaje, la crianza y el desgaste cotidiano
       </h2>
-      <p style="font-size: 0.95rem; color: var(--text-body); margin: 0 0 16px; line-height: 1.65;">
+      <p style="font-size: 1rem; color: var(--text-body); margin: 0 0 20px; line-height: 1.68;">
         Soy <strong>Carina Malavolta</strong>, Lic. y Prof. en Psicopedagogía. Trabajo con madres, padres, niñas, niños y adolescentes en temas de dislexia, TDAH, dificultades escolares y burnout parental, uniendo evidencia científica y calidez humana.
       </p>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;">
         <a href={waConsultUrl} target="_blank" rel="noopener" class="cta-coral">
           Consultar por entrevista inicial
         </a>
@@ -50,63 +54,64 @@ const pdfUrl = url("/recursos/Checklist_Dislexia_Burnout_Parental.pdf");
     </div>
   </section>
 
-  <!-- Artículo protagonista -->
+  <!-- Artículo destacado -->
   {heroPost && (
-    <article style="margin-bottom: 12px;">
-      <div class="section-kicker" style="color: var(--coral); margin-bottom: 8px;">Artículo destacado</div>
-      <h1 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 2rem; line-height: 1.25; margin: 0 0 8px; color: var(--slate);">
+    <article style="margin-bottom: 16px;">
+      <div style="font-size: 0.95rem; font-weight: 700; color: var(--coral); margin-bottom: 6px;">
+        Artículo destacado
+      </div>
+      <h1 style="font-size: 2rem; line-height: 1.26; margin: 0 0 10px; color: var(--slate);">
         <a href={getPostUrlBySlug(heroPost.slug)} style="color: var(--slate);">
           {heroPost.data.title}
         </a>
       </h1>
       <div class="meta-line">
-        <a href={url(`/categorias/${slugify(heroPost.data.category || "General")}/`)} style="color: var(--muted);">
+        <a href={url(`/categorias/${slugify(heroPost.data.category || "General")}/`)} style="color: var(--slate); font-weight: 700;">
           {heroPost.data.category || "Psicopedagogía"}
         </a>
-        &nbsp;|&nbsp; Lic. Carina Malavolta &nbsp;|&nbsp; {formatDateToYYYYMMDD(heroPost.data.published)}
+        &nbsp;·&nbsp; Por Lic. Carina Malavolta &nbsp;·&nbsp; {formatDateLongEs(heroPost.data.published)}
         {heroPost.data.resourceTitle && (
-          <span style="margin-left: 10px; color: var(--coral);">· 📎 Incluye guía gratuita</span>
+          <span style="margin-left: 8px; color: var(--coral);">· 📎 Incluye guía gratuita</span>
         )}
       </div>
 
       {heroPost.data.image && (
-        <a href={getPostUrlBySlug(heroPost.slug)} style="display:block; margin: 16px 0 18px;">
+        <a href={getPostUrlBySlug(heroPost.slug)} style="display:block; margin: 20px 0 22px;">
           <img
             src={heroPost.data.image.startsWith("/") ? url(heroPost.data.image) : heroPost.data.image}
             alt={heroPost.data.coverAlt || heroPost.data.title}
-            class="thumb-hover"
-            style="width: 100%; height: auto; display: block; border: 1px solid var(--border); background: #faf8f5;"
+            class="media-frame"
           />
         </a>
       )}
 
-      <p style="font-size: 1.04rem; color: var(--text-body); margin: 0 0 16px;">
+      <p style="font-size: 1.05rem; color: var(--text-body); margin: 0 0 16px;">
         {heroPost.data.description}
       </p>
-      <a href={getPostUrlBySlug(heroPost.slug)} style="font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em;">
+      <a href={getPostUrlBySlug(heroPost.slug)} class="text-link-cta">
         Seguir leyendo →
       </a>
     </article>
   )}
 
-  <!-- Captación intermedia: Email + WhatsApp -->
+  <!-- Guía gratuita (contorno suave para mantener un solo botón sólido principal en portada) -->
   <section id="guia-gratuita" class="lead-capture" aria-label="Guía gratuita">
-    <h2 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.25rem; margin: 0 0 6px; color: var(--slate);">
-      📎 Guía gratuita: Checklist de Burnout Parental y Dislexia
+    <h2 style="font-size: 1.35rem; margin: 0 0 8px; color: var(--slate);">
+      Guía gratuita: Cuando ayudar con el colegio duele
     </h2>
-    <p style="font-size: 0.94rem; color: var(--text-body); margin: 0;">
+    <p style="font-size: 0.98rem; color: var(--text-body); margin: 0;">
       Dejame tu email para acceder al PDF completo y recibir cada lunes un artículo breve sobre aprendizaje y crianza. Sin spam.
     </p>
-    <form class="js-lead-form" data-pdf={pdfUrl} data-guide="Checklist de Burnout Parental y Dislexia">
+    <form class="js-lead-form" data-pdf={pdfUrl} data-guide="Guía gratuita: Cuando ayudar con el colegio duele">
       <div class="lead-form-row">
         <input type="email" required class="lead-input" placeholder="Tu correo electrónico..." aria-label="Correo electrónico" />
-        <button type="submit" class="cta-coral">Recibir la guía</button>
+        <button type="submit" class="cta-outline" style="background: #ffffff;">Recibir la guía</button>
       </div>
-      <div class="js-lead-msg" style="display:none; margin-top:12px; font-size:0.9rem; color:var(--slate); background:#fff; border:1px solid var(--coral); padding:10px 14px;"></div>
+      <div class="js-lead-msg" style="display:none; margin-top:14px; font-size:0.95rem; color:var(--slate); background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 16px;"></div>
     </form>
-    <div style="margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--muted);">
+    <div style="margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--muted);">
       <span>
-        ¿Preferís trato directo? <a href={waGuideHomeUrl} target="_blank" rel="noopener" style="font-weight: 600;">Pedímela por WhatsApp →</a>
+        ¿Preferís trato directo? <a href={waGuideHomeUrl} target="_blank" rel="noopener" style="font-weight: 700;">Pedímela por WhatsApp →</a>
       </span>
       <a href={url("/privacidad/")} style="color: var(--muted); text-decoration: underline;">Política de privacidad</a>
     </div>
@@ -114,14 +119,14 @@ const pdfUrl = url("/recursos/Checklist_Dislexia_Burnout_Parental.pdf");
 
   <hr class="divider" />
 
-  <!-- Últimos posts -->
+  <!-- Últimos artículos -->
   <section>
-    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 20px;">
-      <h2 class="section-kicker" style="margin: 0;">Últimos posts</h2>
-      <span style="font-size: 0.82rem; color: var(--muted);">Cada lunes, un nuevo artículo</span>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;">
+      <h2 class="section-kicker" style="margin: 0;">Últimos artículos</h2>
+      <span style="font-size: 0.92rem; color: var(--muted);">Cada lunes, un nuevo artículo</span>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 28px;">
+    <div style="display: flex; flex-direction: column; gap: 32px;">
       {restPosts.map((post) => (
         <article class="post-list-card">
           {post.data.image ? (
@@ -129,29 +134,28 @@ const pdfUrl = url("/recursos/Checklist_Dislexia_Burnout_Parental.pdf");
               <img
                 src={post.data.image.startsWith("/") ? url(post.data.image) : post.data.image}
                 alt={post.data.coverAlt || post.data.title}
-                class="thumb-hover"
-                style="width: 100%; height: 145px; object-fit: contain; background: #faf8f5; border: 1px solid var(--border); display: block;"
+                style="width: 100%; height: 155px; object-fit: contain; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); display: block;"
               />
             </a>
           ) : (
-            <a href={getPostUrlBySlug(post.slug)} style="display: flex; align-items: center; justify-content: center; height: 145px; background: #f5f5f6; border: 1px solid var(--border); color: var(--slate); font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 0.85rem; padding: 12px; text-align: center;">
+            <a href={getPostUrlBySlug(post.slug)} style="display: flex; align-items: center; justify-content: center; height: 155px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); color: var(--slate); font-family: 'Lora', serif; font-weight: 700; font-size: 0.98rem; padding: 16px; text-align: center;">
               {post.data.category || "Artículo"}
             </a>
           )}
           <div>
-            <h3 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.24rem; line-height: 1.3; margin: 0 0 6px;">
+            <h3 style="font-size: 1.32rem; line-height: 1.32; margin: 0 0 8px;">
               <a href={getPostUrlBySlug(post.slug)} style="color: var(--slate);">
                 {post.data.title}
               </a>
             </h3>
-            <div class="meta-line" style="margin: 4px 0 8px;">
-              <a href={url(`/categorias/${slugify(post.data.category || "General")}/`)} style="color: var(--muted);">
+            <div class="meta-line" style="margin: 4px 0 10px;">
+              <a href={url(`/categorias/${slugify(post.data.category || "General")}/`)} style="color: var(--slate); font-weight: 700;">
                 {post.data.category || "Psicopedagogía"}
               </a>
-              &nbsp;|&nbsp; {formatDateToYYYYMMDD(post.data.published)}
+              &nbsp;·&nbsp; {formatDateLongEs(post.data.published)}
               {post.data.resourceTitle && <span style="margin-left: 8px; color: var(--coral);">· 📎 Guía gratuita</span>}
             </div>
-            <p style="font-size: 0.94rem; color: var(--text-body); margin: 0;">
+            <p style="font-size: 0.98rem; color: var(--text-body); margin: 0;">
               {post.data.description}
             </p>
           </div>
@@ -159,8 +163,8 @@ const pdfUrl = url("/recursos/Checklist_Dislexia_Burnout_Parental.pdf");
       ))}
     </div>
 
-    <div style="margin-top: 34px;">
-      <a href={url("/archive/")} class="cta-coral">Ver todos los posts</a>
+    <div style="margin-top: 38px;">
+      <a href={url("/archive/")} class="cta-outline">Ver todas las publicaciones</a>
     </div>
   </section>
 </EditorialLayout>
