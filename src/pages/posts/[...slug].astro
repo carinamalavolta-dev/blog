@@ -125,14 +125,14 @@ const jsonLd = {
             </Markdown>
 
             {entry.data.resourceTitle && (
-                <div class="mb-6 rounded-xl border border-amber-300/60 dark:border-amber-700/50 bg-amber-50/70 dark:bg-amber-950/20 p-5 onload-animation">
-                    <div class="font-bold text-lg text-black/90 dark:text-white/90 mb-2">📎 {entry.data.resourceTitle}</div>
-                    <p class="text-sm text-black/70 dark:text-white/70 mb-3">Vista previa del recurso (primera parte):</p>
-                    <div class="rounded-lg border border-dashed border-[var(--primary)] bg-white/80 dark:bg-black/20 p-3.5 text-sm text-black/80 dark:text-white/80 mb-4">
+                <div class="mb-6 rounded-xl border border-[var(--line-divider)] bg-[var(--btn-regular-bg)]/50 p-5 onload-animation">
+                    <div class="font-semibold text-base text-black/90 dark:text-white/90 mb-2">📎 {entry.data.resourceTitle}</div>
+                    <p class="text-sm text-black/65 dark:text-white/65 mb-3">Vista previa del recurso (primera parte):</p>
+                    <div class="rounded-lg border border-dashed border-[var(--primary)]/50 bg-[var(--card-bg)] p-3.5 text-sm text-black/75 dark:text-white/75 mb-4">
                         {entry.data.resourcePreview}
                     </div>
-                    <p class="text-sm font-medium text-black/80 dark:text-white/80 mb-3">¿Querés recibir la guía completa en PDF? Pedímela directo por WhatsApp y te la envío sin costo.</p>
-                    <a href={waGuideUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1f7a53] hover:bg-[#176040] text-white font-semibold text-sm transition">
+                    <p class="text-sm text-black/75 dark:text-white/75 mb-3">¿Querés recibir la guía completa en PDF? Pedímela directo por WhatsApp y te la envío sin costo.</p>
+                    <a href={waGuideUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-regular-bg-hover)] text-[var(--btn-content)] font-medium text-sm transition">
                         Pedir guía completa por WhatsApp
                     </a>
                 </div>
@@ -152,11 +152,11 @@ const jsonLd = {
                 </div>
             )}
 
-            <div class="mb-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-5 onload-animation">
-                <div class="font-bold text-black/90 dark:text-white/90">{profileConfig.name}</div>
+            <div class="mb-6 rounded-xl border border-[var(--line-divider)] bg-[var(--btn-regular-bg)]/35 p-5 onload-animation">
+                <div class="font-semibold text-black/90 dark:text-white/90">{profileConfig.name}</div>
                 <div class="text-xs text-black/50 dark:text-white/50 mb-2">Psicopedagogía · Psicología · Coaching Familiar · @lapsicopecientifica</div>
                 <p class="text-sm text-black/75 dark:text-white/75 mb-4">{profileConfig.bio}</p>
-                <a href={waConsultUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--primary)] text-white font-semibold text-sm transition hover:opacity-90">
+                <a href={waConsultUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-regular-bg-hover)] text-[var(--btn-content)] font-medium text-sm transition">
                     Consultar por entrevista inicial (WhatsApp)
                 </a>
             </div>

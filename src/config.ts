@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "Psicología, Psicopedagogía y Coaching para familias",
 	lang: "es",
 	themeColor: {
-		hue: 175,
+		hue: 250,
 		fixed: false,
 	},
 	banner: {
