@@ -1,0 +1,61 @@
+---
+import EditorialLayout from "../../layouts/EditorialLayout.astro";
+import { getSortedPosts } from "../../utils/content-utils";
+import { formatDateToYYYYMMDD } from "../../utils/date-utils";
+import { slugify } from "../../utils/slugify";
+import { getPostUrlBySlug, url } from "../../utils/url-utils";
+
+export async function getStaticPaths() {
+	const posts = await getSortedPosts();
+	const tagMap = new Map<string, { name: string; posts: typeof posts }>();
+
+	for (const post of posts) {
+		for (const rawTag of post.data.tags || []) {
+			const tagName = rawTag.trim();
+			const s = slugify(tagName);
+			if (!s) continue;
+			if (!tagMap.has(s)) {
+				tagMap.set(s, { name: tagName, posts: [] });
+			}
+			tagMap.get(s)!.posts.push(post);
+		}
+	}
+
+	return Array.from(tagMap.entries()).map(([slug, info]) => ({
+		params: { slug },
+		props: { tagName: info.name, posts: info.posts },
+	}));
+}
+
+const { tagName, posts } = Astro.props;
+---
+
+<EditorialLayout
+  title={`${tagName} | Carina Malavolta`}
+  description={`Artículos, evidencia y estrategias sobre ${tagName} para familias y escuelas por la Lic. Carina Malavolta.`}
+  activeNav="archive"
+>
+  <div class="meta-line" style="margin-top: 0;">Tema</div>
+  <h1 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.95rem; color: var(--slate); margin: 4px 0 24px;">
+    {tagName}
+  </h1>
+
+  <div style="display: flex; flex-direction: column; gap: 24px;">
+    {posts.map((post) => (
+      <article style="border-bottom: 1px solid var(--border); padding-bottom: 22px;">
+        <div class="meta-line" style="margin: 0 0 4px;">
+          {formatDateToYYYYMMDD(post.data.published)} &nbsp;|&nbsp; {post.data.category || "Psicopedagogía"}
+          {post.data.resourceTitle && <span style="margin-left: 8px; color: var(--coral);">· 📎 Incluye guía gratuita</span>}
+        </div>
+        <h2 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.32rem; margin: 0 0 6px;">
+          <a href={getPostUrlBySlug(post.slug)} style="color: var(--slate);">{post.data.title}</a>
+        </h2>
+        <p style="margin: 0; font-size: 0.95rem; color: var(--text-body);">{post.data.description}</p>
+      </article>
+    ))}
+  </div>
+
+  <div style="margin-top: 28px;">
+    <a href={url("/archive/")} style="font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">← Ver todas las publicaciones</a>
+  </div>
+</EditorialLayout>

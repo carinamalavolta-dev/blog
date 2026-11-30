@@ -1,6 +1,6 @@
 ---
 title: "TDAH y funciones ejecutivas en casa: por qué pedir más voluntad no funciona"
-published: 2026-12-07
+published: 2026-11-25
 description: "En el TDAH, la dificultad para iniciar tareas, organizar materiales o sostener la atención no es pereza ni falta de voluntad: responde a una maduración distinta de las funciones ejecutivas que requiere andamiaje externo."
 tags: ["TDAH", "Funciones Ejecutivas", "Rutinas"]
 category: "Psicopedagogía"

@@ -1,8 +1,9 @@
 ---
+import { profileConfig } from "../../config";
 import EditorialLayout from "../../layouts/EditorialLayout.astro";
-import { profileConfig, siteConfig } from "../../config";
 import { getSortedPosts } from "../../utils/content-utils";
 import { formatDateToYYYYMMDD } from "../../utils/date-utils";
+import { slugify } from "../../utils/slugify";
 import { getPostUrlBySlug, url } from "../../utils/url-utils";
 
 export async function getStaticPaths() {
@@ -19,6 +20,7 @@ const faqs = entry.data.faqs || [];
 
 const waGuideUrl = `https://wa.me/5491168295601?text=${encodeURIComponent(`Hola Carina, leí "${entry.data.title}" y quiero recibir la guía completa: ${entry.data.resourceTitle || ""}.`)}`;
 const waConsultUrl = `https://wa.me/5491168295601?text=${encodeURIComponent(`Hola Carina, leí "${entry.data.title}" y me gustaría consultar por una entrevista inicial.`)}`;
+const pdfUrl = url("/recursos/Checklist_Dislexia_Burnout_Parental.pdf");
 
 const jsonLdGraph: Record<string, unknown>[] = [
 	{
@@ -62,16 +64,19 @@ const jsonLd = {
 
   <article>
     <div class="meta-line" style="margin-top: 0;">
-      {entry.data.category || "Psicopedagogía"} &nbsp;|&nbsp; {profileConfig.name} &nbsp;|&nbsp; {formatDateToYYYYMMDD(entry.data.published)}
+      <a href={url(`/categorias/${slugify(entry.data.category || "General")}/`)} style="color: var(--muted);">
+        {entry.data.category || "Psicopedagogía"}
+      </a>
+      &nbsp;|&nbsp; Lic. Carina Malavolta &nbsp;|&nbsp; {formatDateToYYYYMMDD(entry.data.published)}
       {entry.data.resourceTitle && <span style="margin-left: 8px; color: var(--coral);">· 📎 Incluye guía gratuita</span>}
     </div>
 
-    <h1 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 2.1rem; line-height: 1.25; margin: 8px 0 18px; color: var(--slate);">
+    <h1 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 2.08rem; line-height: 1.25; margin: 8px 0 18px; color: var(--slate);">
       {entry.data.title}
     </h1>
 
     {entry.data.description && (
-      <p style="font-size: 1.15rem; line-height: 1.65; color: #555e6b; border-left: 3px solid var(--coral); padding-left: 16px; margin: 0 0 24px;">
+      <p style="font-size: 1.12rem; line-height: 1.65; color: #555e6b; border-left: 3px solid var(--coral); padding-left: 16px; margin: 0 0 24px;">
         {entry.data.description}
       </p>
     )}
@@ -95,21 +100,40 @@ const jsonLd = {
       <Content />
     </div>
 
+    {(entry.data.tags || []).length > 0 && (
+      <div style="margin: 24px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+        <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-right: 6px;">Temas:</span>
+        {entry.data.tags.map((tag) => (
+          <a class="tag-pill" href={url(`/temas/${slugify(tag)}/`)}>{tag}</a>
+        ))}
+      </div>
+    )}
+
     {entry.data.resourceTitle && (
-      <div style="margin: 34px 0; border: 1px solid var(--border); background: #fafafa; padding: 24px;">
-        <div style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.15rem; color: var(--slate); margin-bottom: 8px;">
+      <div class="lead-capture">
+        <div style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.18rem; color: var(--slate); margin-bottom: 8px;">
           📎 {entry.data.resourceTitle}
         </div>
         <p style="font-size: 0.9rem; color: var(--muted); margin: 0 0 12px;">Vista previa del recurso (primera parte):</p>
         <div style="border: 1px dashed var(--coral); background: #ffffff; padding: 14px 16px; font-size: 0.94rem; color: var(--text-body); margin-bottom: 16px;">
           {entry.data.resourcePreview}
         </div>
-        <p style="font-size: 0.95rem; font-weight: 600; color: var(--slate); margin: 0 0 14px;">
-          ¿Querés recibir la guía completa en PDF? Pedímela directo por WhatsApp y te la envío sin costo.
+        <p style="font-size: 0.94rem; font-weight: 600; color: var(--slate); margin: 0;">
+          Ingresá tu email para acceder a la guía completa (o pedímela directo por WhatsApp):
         </p>
-        <a href={waGuideUrl} target="_blank" rel="noopener" class="cta-coral">
-          Pedir guía completa por WhatsApp
-        </a>
+        <form class="js-lead-form" data-pdf={pdfUrl} data-guide={entry.data.resourceTitle}>
+          <div class="lead-form-row">
+            <input type="email" required class="lead-input" placeholder="Tu correo electrónico..." aria-label="Correo electrónico" />
+            <button type="submit" class="cta-coral">Recibir guía completa</button>
+          </div>
+          <div class="js-lead-msg" style="display:none; margin-top:12px; font-size:0.9rem; color:var(--slate); background:#fff; border:1px solid var(--coral); padding:10px 14px;"></div>
+        </form>
+        <div style="margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.84rem;">
+          <a href={waGuideUrl} target="_blank" rel="noopener" style="font-weight: 700;">
+            Pedir guía completa por WhatsApp →
+          </a>
+          <a href={url("/privacidad/")} style="color: var(--muted); text-decoration: underline;">Política de privacidad</a>
+        </div>
       </div>
     )}
 

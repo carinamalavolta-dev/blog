@@ -1,7 +1,8 @@
 ---
 import { getCategoryList, getTagList } from "@utils/content-utils";
+import { slugify } from "@utils/slugify";
 import { url } from "@utils/url-utils";
-import { profileConfig, siteConfig } from "../config";
+import { profileConfig } from "../config";
 
 interface Props {
 	title?: string;
@@ -19,10 +20,46 @@ const {
 	setOGTypeArticle = false,
 } = Astro.props;
 
-const pageTitle = title ? `${title} | ${siteConfig.title}` : `${siteConfig.title} — ${profileConfig.name}`;
-const pageDesc = description || siteConfig.subtitle;
+const defaultSeoTitle = "Psicopedagogía y crianza | Carina Malavolta";
+const defaultSeoDesc =
+	"Artículos y orientación para familias sobre dislexia, TDAH, dificultades escolares y burnout parental. Consultá con la Lic. Carina Malavolta.";
+
+const pageTitle = title
+	? title.includes("Carina Malavolta")
+		? title
+		: `${title} | Carina Malavolta`
+	: defaultSeoTitle;
+const pageDesc = description || defaultSeoDesc;
+
+const siteBaseUrl = new URL(import.meta.env.BASE_URL, Astro.site).toString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
-const ogImageUrl = image ? new URL(image.startsWith("/") ? url(image) : image, Astro.site).toString() : "";
+
+// Always use a raster PNG/JPG for og:image (WhatsApp ignores SVG)
+const resolvedOgPath =
+	image && !image.toLowerCase().endsWith(".svg") ? image : "/img/og-portada.png";
+const ogImageUrl = new URL(
+	resolvedOgPath.startsWith("/") ? url(resolvedOgPath) : resolvedOgPath,
+	Astro.site,
+).toString();
+
+const serviceSchema = {
+	"@context": "https://schema.org",
+	"@type": "ProfessionalService",
+	name: "Carina Malavolta · Psicopedagogía",
+	description: "Psicopedagogía, psicología y coaching para familias",
+	url: siteBaseUrl,
+	image: new URL(url("/img/og-portada.png"), Astro.site).toString(),
+	areaServed: "AR",
+	founder: {
+		"@type": "Person",
+		name: "Carina Malavolta",
+		jobTitle: "Licenciada y Profesora en Psicopedagogía",
+	},
+	sameAs: [
+		"https://www.instagram.com/lapsicopecientifica/",
+		"https://www.tiktok.com/@lapsicopecientifica",
+	],
+};
 
 const categories = await getCategoryList();
 const tags = await getTagList();
@@ -40,6 +77,7 @@ const categoryColors = [
 
 const waConsultUrl =
 	"https://wa.me/5491168295601?text=Hola%20Carina,%20vengo%20de%20tu%20blog%20y%20quiero%20consultar%20por%20una%20entrevista%20inicial.";
+const pagefindJsUrl = url("/pagefind/pagefind.js");
 ---
 <!doctype html>
 <html lang="es">
@@ -53,10 +91,13 @@ const waConsultUrl =
   <meta property="og:description" content={pageDesc} />
   <meta property="og:type" content={setOGTypeArticle ? "article" : "website"} />
   <meta property="og:url" content={canonicalUrl} />
-  {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:alt" content="Carina Malavolta, psicopedagoga: crianza, mente y aprendizaje" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet" />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)}></script>
   <slot name="head" />
   <style is:global>
     :root {
@@ -65,10 +106,11 @@ const waConsultUrl =
       --coral: #e14f38;
       --coral-btn: #e05038;
       --coral-link: #ff4f34;
-      --muted: #888888;
+      --muted: #767d87;
       --text-body: #3f3f3f;
       --border: #e8e9ea;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -91,7 +133,7 @@ const waConsultUrl =
 
     /* Header */
     .site-header {
-      padding: 28px 0 20px;
+      padding: 26px 0 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -108,7 +150,7 @@ const waConsultUrl =
       display: block;
       font-family: 'Roboto Slab', serif;
       font-weight: 700;
-      font-size: 1.75rem;
+      font-size: 1.72rem;
       letter-spacing: 0.02em;
       color: var(--slate);
     }
@@ -116,13 +158,11 @@ const waConsultUrl =
       display: block;
       font-family: 'Roboto Slab', serif;
       font-weight: 700;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       letter-spacing: 0.02em;
       color: var(--slate);
     }
-    .brand-logo .dot {
-      color: var(--coral);
-    }
+    .brand-logo .dot { color: var(--coral); }
 
     .author-header-pill {
       display: flex;
@@ -132,31 +172,33 @@ const waConsultUrl =
       color: var(--slate);
     }
     .author-header-pill img {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 999px;
       object-fit: cover;
     }
-    .author-header-pill .author-name {
+    .author-header-pill .author-title {
       font-family: 'Open Sans', sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--slate);
-      line-height: 1.3;
+      line-height: 1.35;
     }
     .author-header-pill .author-role {
       display: block;
       font-weight: 400;
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.73rem;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     /* Navbar */
     .main-nav {
       border-bottom: 1px solid var(--slate);
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
     .main-nav ul {
       list-style: none;
@@ -175,9 +217,7 @@ const waConsultUrl =
       letter-spacing: 0.03em;
     }
     .main-nav a.active,
-    .main-nav a:hover {
-      color: var(--coral);
-    }
+    .main-nav a:hover { color: var(--coral); }
 
     /* Two-column layout */
     .main-grid {
@@ -188,20 +228,17 @@ const waConsultUrl =
       padding-bottom: 64px;
     }
     @media (max-width: 900px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
+      .main-grid { grid-template-columns: 1fr; gap: 36px; }
     }
 
     .section-kicker {
       font-family: 'Open Sans', sans-serif;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--slate);
-      margin: 0 0 20px;
+      margin: 0 0 18px;
     }
     .meta-line {
       font-family: 'Open Sans', sans-serif;
@@ -217,12 +254,8 @@ const waConsultUrl =
       border-top: 1px solid var(--border);
       margin: 34px 0;
     }
-    .thumb-hover {
-      transition: filter 0.25s ease;
-    }
-    .thumb-hover:hover {
-      filter: grayscale(75%);
-    }
+    .thumb-hover { transition: filter 0.25s ease; }
+    .thumb-hover:hover { filter: grayscale(75%); }
 
     .cta-coral {
       display: inline-block;
@@ -233,59 +266,124 @@ const waConsultUrl =
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 4px;
+      border: 1px solid var(--coral-btn);
+      cursor: pointer;
       transition: opacity 0.2s ease;
     }
-    .cta-coral:hover {
-      opacity: 0.9;
-      color: #ffffff !important;
+    .cta-coral:hover { opacity: 0.9; color: #ffffff !important; }
+
+    .cta-outline {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--slate) !important;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 22px;
+      border-radius: 4px;
+      border: 1px solid var(--slate);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .cta-outline:hover {
+      border-color: var(--coral);
+      color: var(--coral) !important;
     }
 
-    /* Sidebar */
-    .sidebar-widget {
-      margin-bottom: 36px;
+    /* Hero Welcome Box */
+    .hero-intro {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--coral);
+      padding: 24px 28px;
+      margin-bottom: 34px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
     }
-    .cat-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    @media (max-width: 640px) {
+      .hero-intro { flex-direction: column; align-items: flex-start; padding: 20px; }
     }
-    .cat-list li {
-      margin-bottom: 16px;
+
+    /* Lead Form */
+    .lead-capture {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      padding: 24px 26px;
+      margin: 32px 0;
     }
+    .lead-form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .lead-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--slate);
+    }
+
+    /* Sidebar & Search */
+    .sidebar-widget { margin-bottom: 34px; }
+    .search-input {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      background: #fafafa;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+    .search-results {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-result-item {
+      display: block;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.85rem;
+      color: var(--slate) !important;
+    }
+    .search-result-item strong { display: block; color: var(--coral); margin-bottom: 3px; }
+    .cat-list { list-style: none; margin: 0; padding: 0; }
+    .cat-list li { margin-bottom: 15px; }
     .cat-list a {
       display: inline-flex;
       align-items: center;
       font-family: 'Open Sans', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-transform: uppercase;
       color: var(--slate);
       padding-left: 12px;
       border-left: 4px solid var(--coral);
     }
-    .cat-list a:hover {
-      color: var(--coral);
-    }
+    .cat-list a:hover { color: var(--coral); }
     .sidebar-consult-box {
       border: 1px solid var(--border);
       padding: 22px;
       background: #fafafa;
     }
-    .sidebar-consult-box p {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
-      color: var(--text-body);
-    }
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .sidebar-consult-box p { margin: 0 0 14px; font-size: 0.9rem; color: var(--text-body); }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag-pill {
       display: inline-block;
-      background: #8c939d;
+      background: #767d87;
       color: #ffffff !important;
       font-size: 0.72rem;
       font-weight: 600;
@@ -294,9 +392,7 @@ const waConsultUrl =
       padding: 5px 10px;
       border-radius: 2px;
     }
-    .tag-pill:hover {
-      background: var(--coral);
-    }
+    .tag-pill:hover { background: var(--coral); }
 
     /* Article Prose */
     .article-prose h2 {
@@ -312,19 +408,25 @@ const waConsultUrl =
       line-height: 1.8;
       color: var(--text-body);
     }
-    .article-prose ul, .article-prose ol {
-      padding-left: 22px;
-      margin: 14px 0 20px;
+    .article-prose ul, .article-prose ol { padding-left: 22px; margin: 14px 0 20px; }
+    .article-prose li { margin-bottom: 8px; }
+
+    /* Post Grid Mobile */
+    .post-list-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 22px;
+      align-items: start;
     }
-    .article-prose li {
-      margin-bottom: 8px;
+    @media (max-width: 600px) {
+      .post-list-card { grid-template-columns: 1fr; gap: 12px; }
     }
 
     /* Footer */
     .site-footer {
       background: var(--slate);
       color: #ffffff;
-      padding: 40px 0;
+      padding: 40px 0 32px;
       margin-top: 24px;
     }
     .footer-grid {
@@ -334,10 +436,7 @@ const waConsultUrl =
       gap: 24px;
     }
     @media (max-width: 720px) {
-      .footer-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
     }
     .footer-brand {
       font-family: 'Roboto Slab', serif;
@@ -351,23 +450,24 @@ const waConsultUrl =
       display: flex;
       gap: 18px;
       justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
       font-size: 0.85rem;
     }
-    .footer-links a {
+    .footer-links a { color: #cbd5e1; font-weight: 600; }
+    .footer-links a:hover { color: var(--coral); }
+    .footer-right { text-align: right; font-size: 0.8rem; color: #cbd5e1; }
+    @media (max-width: 720px) { .footer-right { text-align: center; } }
+    .footer-disclaimer {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      margin-top: 26px;
+      padding-top: 20px;
+      font-size: 0.78rem;
+      line-height: 1.6;
       color: #cbd5e1;
-      font-weight: 600;
+      text-align: center;
     }
-    .footer-links a:hover {
-      color: var(--coral);
-    }
-    .footer-right {
-      text-align: right;
-      font-size: 0.8rem;
-      color: #94a3b8;
-    }
-    @media (max-width: 720px) {
-      .footer-right { text-align: center; }
-    }
+    .footer-disclaimer a { color: #ffffff; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -379,9 +479,9 @@ const waConsultUrl =
       </a>
       <a class="author-header-pill" href={url("/about/")}>
         <img src={url("/img/avatar-carina.svg")} alt={profileConfig.name} />
-        <div class="author-name">
-          Lic. Prof. Carina Malavolta
-          <span class="author-role">Psicopedagogía · Psicología · Coaching</span>
+        <div class="author-title">
+          Lic. y Prof. en Psicopedagogía
+          <span class="author-role">Psicología · Coaching Familiar · @lapsicopecientifica</span>
         </div>
       </a>
     </header>
@@ -391,23 +491,36 @@ const waConsultUrl =
         <li><a href={url("/")} class:list={[{ active: activeNav === "home" }]}>Portada</a></li>
         <li><a href={url("/about/")} class:list={[{ active: activeNav === "about" }]}>Sobre mí</a></li>
         <li><a href={url("/archive/")} class:list={[{ active: activeNav === "archive" }]}>Publicaciones</a></li>
-        <li><a href={waConsultUrl} target="_blank" rel="noopener">Consultoría</a></li>
+        <li><a href={url("/#guia-gratuita")}>Guía gratuita</a></li>
+        <li><a href={waConsultUrl} target="_blank" rel="noopener">Contacto</a></li>
       </ul>
     </nav>
 
     <div class="main-grid">
-      <main>
+      <main data-pagefind-body>
         <slot />
       </main>
 
       <aside aria-label="Barra lateral">
+        <div class="sidebar-widget">
+          <label for="site-search" class="section-kicker" style="display:block; margin-bottom:10px;">Buscar en el blog</label>
+          <input
+            id="site-search"
+            type="search"
+            class="search-input"
+            placeholder="Ej. dislexia, TDAH, tareas..."
+            autocomplete="off"
+          />
+          <div id="site-search-results" class="search-results" aria-live="polite"></div>
+        </div>
+
         <div class="sidebar-widget">
           <h3 class="section-kicker">Categorías</h3>
           <ul class="cat-list">
             {categories.map((cat, idx) => (
               <li>
                 <a
-                  href={url("/archive/")}
+                  href={url(`/categorias/${slugify(cat.name)}/`)}
                   style={`border-left-color: ${categoryColors[idx % categoryColors.length]};`}
                 >
                   {cat.name} ({cat.count})
@@ -418,8 +531,8 @@ const waConsultUrl =
         </div>
 
         <div class="sidebar-widget sidebar-consult-box">
-          <h3 class="section-kicker" style="margin-bottom: 10px;">Entrevista inicial</h3>
-          <p>¿Necesitás orientación sobre dislexia, TDAH, dificultades escolares o desgaste familiar? Escribime directo.</p>
+          <h3 class="section-kicker" style="margin-bottom: 10px;">Orientación a familias</h3>
+          <p>¿Tenés dudas sobre dislexia, TDAH, dificultades escolares o desgaste en casa? Escribime para coordinar una entrevista inicial.</p>
           <a href={waConsultUrl} target="_blank" rel="noopener" class="cta-coral" style="width:100%; text-align:center;">
             Consultar por WhatsApp
           </a>
@@ -450,7 +563,7 @@ const waConsultUrl =
           <h3 class="section-kicker">Hablamos de</h3>
           <div class="tag-cloud">
             {tags.map((t) => (
-              <a class="tag-pill" href={url("/archive/")}>{t.name}</a>
+              <a class="tag-pill" href={url(`/temas/${slugify(t.name)}/`)}>{t.name}</a>
             ))}
           </div>
         </div>
@@ -459,30 +572,99 @@ const waConsultUrl =
   </div>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        CARINA<br />MALAVOLTA<span class="dot">.PSICO</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          CARINA<br />MALAVOLTA<span class="dot">.PSICO</span>
+        </div>
+        <div class="footer-links">
+          <a href={waConsultUrl} target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">WhatsApp</a>
+          <a href="https://www.instagram.com/lapsicopecientifica/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display:inline-flex;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@lapsicopecientifica" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok" style="display:inline-flex;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" style="display:inline-flex;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@lapsicopecientifica" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" style="display:inline-flex;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href={url("/privacidad/")}>Privacidad</a>
+          <a href={url("/llms.txt")}>llms.txt</a>
+        </div>
+        <div class="footer-right">
+          Lic. Prof. Psicopedagoga Carina Malavolta
+        </div>
       </div>
-      <div class="footer-links" style="align-items:center;">
-        <a href={waConsultUrl} target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">WhatsApp</a>
-        <a href="https://www.instagram.com/lapsicopecientifica/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display:inline-flex;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@lapsicopecientifica" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok" style="display:inline-flex;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
-        </a>
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" style="display:inline-flex;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@lapsicopecientifica" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" style="display:inline-flex;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a href={url("/llms.txt")}>llms.txt</a>
-      </div>
-      <div class="footer-right">
-        Lic. Prof. Psicopedagoga Carina Malavolta
+
+      <div class="footer-disclaimer">
+        <strong>Aviso profesional:</strong> el contenido de este sitio es informativo y educativo. No reemplaza una evaluación, diagnóstico ni tratamiento profesional individual. Ante una situación de urgencia o riesgo, comunicate con los servicios de emergencia de tu zona. · <a href={url("/privacidad/")}>Política de privacidad (Ley 25.326)</a>.
       </div>
     </div>
   </footer>
+
+  <script is:inline define:vars={{ pagefindJsUrl }}>
+    let pf = null;
+    const input = document.getElementById("site-search");
+    const box = document.getElementById("site-search-results");
+    if (input && box) {
+      input.addEventListener("input", async (e) => {
+        const q = e.target.value.trim();
+        if (q.length < 2) {
+          box.innerHTML = "";
+          return;
+        }
+        try {
+          if (!pf) {
+            pf = await import(pagefindJsUrl);
+            await pf.init();
+          }
+          const search = await pf.search(q);
+          const top = await Promise.all(search.results.slice(0, 4).map((r) => r.data()));
+          if (top.length === 0) {
+            box.innerHTML = '<div style="font-size:0.82rem;color:#767d87;">Sin resultados para "' + q.replace(/[<>&"]/g, "") + '".</div>';
+            return;
+          }
+          box.innerHTML = top
+            .map(
+              (item) =>
+                '<a class="search-result-item" href="' +
+                item.url +
+                '"><strong>' +
+                (item.meta?.title || "Artículo") +
+                "</strong><span>" +
+                (item.excerpt || "") +
+                "</span></a>"
+            )
+            .join("");
+        } catch {
+          box.innerHTML = "";
+        }
+      });
+    }
+
+    document.addEventListener("submit", (ev) => {
+      const form = ev.target;
+      if (!form || !form.classList || !form.classList.contains("js-lead-form")) return;
+      ev.preventDefault();
+      const emailInput = form.querySelector("input[type='email']");
+      const msg = form.querySelector(".js-lead-msg");
+      const guideTitle = form.getAttribute("data-guide") || "Checklist de Burnout Parental y Dislexia";
+      const email = emailInput ? emailInput.value.trim() : "";
+      if (!email) return;
+      if (msg) {
+        msg.style.display = "block";
+        msg.innerHTML =
+          '¡Gracias! Registré tu pedido con <strong>' +
+          email.replace(/[<>&"]/g, "") +
+          '</strong>. Mientras conectamos el envío automático, también podés <a href="' +
+          form.getAttribute("data-pdf") +
+          '" download style="font-weight:700;text-decoration:underline;">descargar la guía en PDF acá</a>.';
+      }
+      form.reset();
+    });
+  </script>
 </body>
 </html>

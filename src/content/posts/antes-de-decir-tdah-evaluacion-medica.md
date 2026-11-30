@@ -1,6 +1,6 @@
 ---
 title: "Antes de decir \"TDAH\": por qué una evaluación médica previa es parte del cuidado"
-published: 2026-12-28
+published: 2026-11-29
 description: "La inatención, la inquietud o la irritabilidad en la infancia no siempre responden al TDAH ni a falta de límites. Una revisión clínica (Sadek, 2023) señala que trastornos del sueño, déficits sensoriales, déficit de hierro o crisis de ausencia pueden imitarlo."
 image: "/img/05-antes-de-decir-tdah.svg"
 coverAlt: "Infografía sobre condiciones médicas que pueden presentar síntomas parecidos al TDAH según Sadek (2023)."

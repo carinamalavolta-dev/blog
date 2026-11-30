@@ -25,9 +25,13 @@ import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 
 // https://astro.build/config
+const ghRepo = process.env.GITHUB_REPOSITORY || "";
+const isRootUserSite = ghRepo.endsWith(".github.io");
+const ghOwner = ghRepo.split("/")[0] || "carinamalavolta-dev";
+
 export default defineConfig({
-	site: "https://carinamalavolta-dev.github.io",
-	base: "/blog",
+	site: `https://${ghOwner}.github.io`,
+	base: isRootUserSite ? "/" : "/blog",
 	trailingSlash: "always",
 	integrations: [
 		tailwind({
