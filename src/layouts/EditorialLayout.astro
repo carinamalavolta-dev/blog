@@ -1,0 +1,468 @@
+---
+import { getCategoryList, getTagList } from "@utils/content-utils";
+import { url } from "@utils/url-utils";
+import { profileConfig, siteConfig } from "../config";
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: string;
+	activeNav?: "home" | "about" | "archive";
+	setOGTypeArticle?: boolean;
+}
+
+const {
+	title,
+	description,
+	image,
+	activeNav = "home",
+	setOGTypeArticle = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${siteConfig.title}` : `${siteConfig.title} — ${profileConfig.name}`;
+const pageDesc = description || siteConfig.subtitle;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImageUrl = image ? new URL(image.startsWith("/") ? url(image) : image, Astro.site).toString() : "";
+
+const categories = await getCategoryList();
+const tags = await getTagList();
+
+const categoryColors = [
+	"#8e44ad",
+	"#d49b35",
+	"#2980b9",
+	"#e14f38",
+	"#2c5f5d",
+	"#d9809b",
+	"#6ab04c",
+	"#b33771",
+];
+
+const waConsultUrl =
+	"https://wa.me/5491168295601?text=Hola%20Carina,%20vengo%20de%20tu%20blog%20y%20quiero%20consultar%20por%20una%20entrevista%20inicial.";
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDesc} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDesc} />
+  <meta property="og:type" content={setOGTypeArticle ? "article" : "website"} />
+  <meta property="og:url" content={canonicalUrl} />
+  {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet" />
+  <slot name="head" />
+  <style is:global>
+    :root {
+      --bg: #ffffff;
+      --slate: #333c48;
+      --coral: #e14f38;
+      --coral-btn: #e05038;
+      --coral-link: #ff4f34;
+      --muted: #888888;
+      --text-body: #3f3f3f;
+      --border: #e8e9ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--slate);
+      font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--coral-link); text-decoration: none; transition: color 0.15s ease; }
+    a:hover { color: var(--coral); }
+    img { max-width: 100%; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      padding: 28px 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      display: inline-block;
+      color: var(--slate);
+      text-decoration: none;
+      line-height: 1.05;
+    }
+    .brand-logo .line1 {
+      display: block;
+      font-family: 'Roboto Slab', serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+      color: var(--slate);
+    }
+    .brand-logo .line2 {
+      display: block;
+      font-family: 'Roboto Slab', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      color: var(--slate);
+    }
+    .brand-logo .dot {
+      color: var(--coral);
+    }
+
+    .author-header-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--slate);
+    }
+    .author-header-pill img {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      object-fit: cover;
+    }
+    .author-header-pill .author-name {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      line-height: 1.3;
+    }
+    .author-header-pill .author-role {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    /* Navbar */
+    .main-nav {
+      border-bottom: 1px solid var(--slate);
+      margin-bottom: 36px;
+    }
+    .main-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+    }
+    .main-nav a {
+      font-family: 'Roboto Slab', serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      color: #3f3f3f;
+      letter-spacing: 0.03em;
+    }
+    .main-nav a.active,
+    .main-nav a:hover {
+      color: var(--coral);
+    }
+
+    /* Two-column layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 48px;
+      align-items: start;
+      padding-bottom: 64px;
+    }
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    .section-kicker {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      margin: 0 0 20px;
+    }
+    .meta-line {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 8px 0 14px;
+    }
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 34px 0;
+    }
+    .thumb-hover {
+      transition: filter 0.25s ease;
+    }
+    .thumb-hover:hover {
+      filter: grayscale(75%);
+    }
+
+    .cta-coral {
+      display: inline-block;
+      background: var(--coral-btn);
+      color: #ffffff !important;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 13px 26px;
+      border-radius: 4px;
+      transition: opacity 0.2s ease;
+    }
+    .cta-coral:hover {
+      opacity: 0.9;
+      color: #ffffff !important;
+    }
+
+    /* Sidebar */
+    .sidebar-widget {
+      margin-bottom: 36px;
+    }
+    .cat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .cat-list li {
+      margin-bottom: 16px;
+    }
+    .cat-list a {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--slate);
+      padding-left: 12px;
+      border-left: 4px solid var(--coral);
+    }
+    .cat-list a:hover {
+      color: var(--coral);
+    }
+    .sidebar-consult-box {
+      border: 1px solid var(--border);
+      padding: 22px;
+      background: #fafafa;
+    }
+    .sidebar-consult-box p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text-body);
+    }
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag-pill {
+      display: inline-block;
+      background: #8c939d;
+      color: #ffffff !important;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      border-radius: 2px;
+    }
+    .tag-pill:hover {
+      background: var(--coral);
+    }
+
+    /* Article Prose */
+    .article-prose h2 {
+      font-family: 'Roboto Slab', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--slate);
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+    .article-prose p, .article-prose li {
+      font-size: 1.03rem;
+      line-height: 1.8;
+      color: var(--text-body);
+    }
+    .article-prose ul, .article-prose ol {
+      padding-left: 22px;
+      margin: 14px 0 20px;
+    }
+    .article-prose li {
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--slate);
+      color: #ffffff;
+      padding: 40px 0;
+      margin-top: 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    @media (max-width: 720px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+    .footer-brand {
+      font-family: 'Roboto Slab', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .footer-brand .dot { color: var(--coral); }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      color: var(--coral);
+    }
+    .footer-right {
+      text-align: right;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    @media (max-width: 720px) {
+      .footer-right { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="brand-logo" href={url("/")}>
+        <span class="line1">CARINA</span>
+        <span class="line2">MALAVOLTA<span class="dot">.PSICO</span></span>
+      </a>
+      <a class="author-header-pill" href={url("/about/")}>
+        <img src={url("/img/avatar-carina.svg")} alt={profileConfig.name} />
+        <div class="author-name">
+          Lic. Prof. Carina Malavolta
+          <span class="author-role">Psicopedagogía · Psicología · Coaching</span>
+        </div>
+      </a>
+    </header>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href={url("/")} class:list={[{ active: activeNav === "home" }]}>Portada</a></li>
+        <li><a href={url("/about/")} class:list={[{ active: activeNav === "about" }]}>Sobre mí</a></li>
+        <li><a href={url("/archive/")} class:list={[{ active: activeNav === "archive" }]}>Publicaciones</a></li>
+        <li><a href={waConsultUrl} target="_blank" rel="noopener">Consultoría</a></li>
+      </ul>
+    </nav>
+
+    <div class="main-grid">
+      <main>
+        <slot />
+      </main>
+
+      <aside aria-label="Barra lateral">
+        <div class="sidebar-widget">
+          <h3 class="section-kicker">Categorías</h3>
+          <ul class="cat-list">
+            {categories.map((cat, idx) => (
+              <li>
+                <a
+                  href={url("/archive/")}
+                  style={`border-left-color: ${categoryColors[idx % categoryColors.length]};`}
+                >
+                  {cat.name} ({cat.count})
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sidebar-widget sidebar-consult-box">
+          <h3 class="section-kicker" style="margin-bottom: 10px;">Entrevista inicial</h3>
+          <p>¿Necesitás orientación sobre dislexia, TDAH, dificultades escolares o desgaste familiar? Escribime directo.</p>
+          <a href={waConsultUrl} target="_blank" rel="noopener" class="cta-coral" style="width:100%; text-align:center;">
+            Consultar por WhatsApp
+          </a>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="section-kicker">En pocas palabras</h3>
+          <p style="font-size:0.9rem; color:var(--text-body); margin:0 0 10px;">
+            Ideas diarias y guías visuales para familias en <strong>@lapsicopecientifica</strong>.
+          </p>
+          <div style="display:flex; gap:14px; font-size:0.85rem; font-weight:600;">
+            <a href="https://www.instagram.com/lapsicopecientifica/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@lapsicopecientifica" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="section-kicker">Hablamos de</h3>
+          <div class="tag-cloud">
+            {tags.map((t) => (
+              <a class="tag-pill" href={url("/archive/")}>{t.name}</a>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        CARINA<br />MALAVOLTA<span class="dot">.PSICO</span>
+      </div>
+      <div class="footer-links">
+        <a href={waConsultUrl} target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/lapsicopecientifica/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@lapsicopecientifica" target="_blank" rel="noopener">TikTok</a>
+        <a href={url("/llms.txt")}>llms.txt</a>
+      </div>
+      <div class="footer-right">
+        Lic. Prof. Psicopedagoga Carina Malavolta
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

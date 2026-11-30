@@ -1,14 +1,32 @@
 ---
-import ArchivePanel from "@components/ArchivePanel.svelte";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getSortedPostsList } from "../utils/content-utils";
+import EditorialLayout from "../layouts/EditorialLayout.astro";
+import { getSortedPosts } from "../utils/content-utils";
+import { formatDateToYYYYMMDD } from "../utils/date-utils";
+import { getPostUrlBySlug } from "../utils/url-utils";
 
-const sortedPostsList = await getSortedPostsList();
+const posts = await getSortedPosts();
 ---
 
-<MainGridLayout title={i18n(I18nKey.archive)}>
-    <ArchivePanel sortedPosts={sortedPostsList} client:only="svelte"></ArchivePanel>
-</MainGridLayout>
+<EditorialLayout title="Publicaciones" activeNav="archive">
+  <h1 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.9rem; color: var(--slate); margin: 0 0 8px;">
+    Todas las publicaciones
+  </h1>
+  <p style="color: var(--muted); font-size: 0.95rem; margin: 0 0 28px;">
+    Artículos publicados semanalmente sobre psicopedagogía, dislexia, TDAH y crianza.
+  </p>
 
+  <div style="display: flex; flex-direction: column; gap: 22px;">
+    {posts.map((post) => (
+      <article style="border-bottom: 1px solid var(--border); padding-bottom: 20px;">
+        <div class="meta-line" style="margin: 0 0 4px;">
+          {formatDateToYYYYMMDD(post.data.published)} &nbsp;|&nbsp; {post.data.category || "Psicopedagogía"}
+          {post.data.resourceTitle && <span style="margin-left: 8px; color: var(--coral);">· 📎 Incluye guía gratuita</span>}
+        </div>
+        <h2 style="font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 1.3rem; margin: 0 0 6px;">
+          <a href={getPostUrlBySlug(post.slug)} style="color: var(--slate);">{post.data.title}</a>
+        </h2>
+        <p style="margin: 0; font-size: 0.94rem; color: var(--text-body);">{post.data.description}</p>
+      </article>
+    ))}
+  </div>
+</EditorialLayout>
