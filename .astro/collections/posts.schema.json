@@ -55,6 +55,14 @@
           "type": "string",
           "default": ""
         },
+        "infographic": {
+          "type": "string",
+          "default": ""
+        },
+        "infographicAlt": {
+          "type": "string",
+          "default": ""
+        },
         "tags": {
           "type": "array",
           "items": {

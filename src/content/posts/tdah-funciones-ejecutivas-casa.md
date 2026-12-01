@@ -2,8 +2,10 @@
 title: "TDAH y funciones ejecutivas en casa: por qué pedir más voluntad no funciona"
 published: 2026-11-25
 description: "En el TDAH, la dificultad para iniciar tareas, organizar materiales o sostener la atención no es pereza ni falta de voluntad: responde a una maduración distinta de las funciones ejecutivas que requiere andamiaje externo."
-image: "/img/cover-04-tdah-funciones-ejecutivas.png"
-coverAlt: "Infografía sobre funciones ejecutivas y TDAH: los pasos cortos y visibles reducen el bloqueo al iniciar tareas, mientras que dar varias órdenes verbales juntas satura la memoria de trabajo."
+image: "/img/portada-04-tdah-funciones-ejecutivas.png"
+coverAlt: "Ilustración editorial en tinta y acuarela donde un ovillo enredado se transforma en un hilo claro que conduce hacia tres piedras firmes sobre un arroyo sereno, simbolizando los pasos visibles en las funciones ejecutivas."
+infographic: "/img/info-04-tdah-funciones-ejecutivas.png"
+infographicAlt: "Diagrama visual de transformación para TDAH: pasar de varias órdenes verbales juntas que saturan la memoria de trabajo a tres apoyos visibles (tarjeta corta de 3 acciones, temporizador a la vista y acompañar los primeros 5 minutos)."
 tags: ["TDAH", "Funciones Ejecutivas", "Rutinas"]
 category: "Psicopedagogía"
 faqs:

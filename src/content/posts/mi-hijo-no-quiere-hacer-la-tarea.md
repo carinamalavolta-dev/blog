@@ -2,8 +2,10 @@
 title: "Mi hijo no quiere hacer la tarea: causas y qué probar"
 published: 2026-12-21
 description: "¿Peleas por la tarea todos los días? Conocé las causas más frecuentes de la resistencia al estudio y estrategias prácticas para acompañar sin pelear."
-image: "/img/cover-08-no-quiere-tarea.png"
-coverAlt: "Infografía sobre tareas escolares: ofrecer merienda, pausa y dividir en partes baja la resistencia, mientras que insistir bajo cansancio escala a frustración y llanto."
+image: "/img/portada-08-no-quiere-tarea.png"
+coverAlt: "Ilustración editorial en tinta y acuarela de una mochila escolar cerrada bajo una pequeña nube de lluvia junto a una taza tibia humeante y un cuaderno abierto iluminado."
+infographic: "/img/info-08-no-quiere-tarea.png"
+infographicAlt: "Diagrama tipo iceberg sobre la negativa a hacer la tarea: arriba se ve la frase «¡No quiero hacer nada!», y debajo de la superficie aparecen cuatro causas frecuentes (cansancio real, dificultad con la consigna o lectura, miedo a fallar y falta de rutina)."
 tags: ["Tareas Escolares", "Crianza", "Burnout Parental"]
 category: "Psicología y Crianza"
 resourceTitle: "Guía gratuita: Cuando ayudar con el colegio duele"

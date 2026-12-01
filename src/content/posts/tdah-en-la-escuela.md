@@ -2,8 +2,10 @@
 title: "TDAH en la escuela: qué pueden hacer docentes y familias"
 published: 2026-12-14
 description: "Estrategias concretas para acompañar a un niño con TDAH en la escuela: cómo organizar el aula, la tarea y la comunicación entre familia y docentes."
-image: "/img/cover-07-tdah-escuela.png"
-coverAlt: "Infografía sobre TDAH en la escuela: la alianza entre familia y docentes con metas breves disminuye el desborde, mientras que los reclamos aislados aumentan la desmotivación."
+image: "/img/portada-07-tdah-escuela.png"
+coverAlt: "Ilustración editorial en tinta y acuarela de dos casitas en colinas opuestas cuyos caminos en terracota y verde salvia se entrelazan en las raíces de un árbol que crece en el valle, simbolizando la alianza entre familia y escuela."
+infographic: "/img/info-07-tdah-escuela.png"
+infographicAlt: "Diagrama de hilos trenzados sobre TDAH en la escuela: cuatro acciones concretas (consignas cortas, pausas de movimiento, rutinas visibles en casa y devolución positiva inmediata) se entrelazan en un acuerdo familia-escuela que sostiene la autonomía y la calma."
 tags: ["TDAH", "Escuela", "Rutinas"]
 category: "Psicopedagogía y Escuela"
 ---

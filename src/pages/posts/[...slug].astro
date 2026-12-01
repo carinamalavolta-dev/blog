@@ -88,6 +88,8 @@ const jsonLd = {
         <img
           src={entry.data.image.startsWith("/") ? url(entry.data.image) : entry.data.image}
           alt={entry.data.coverAlt || entry.data.title}
+          width="1200"
+          height="675"
           class="media-frame"
         />
         {entry.data.coverAlt && (
@@ -101,6 +103,27 @@ const jsonLd = {
     <div class="article-prose">
       <Content />
     </div>
+
+    {entry.data.infographic && (
+      <figure style="margin: 34px 0;">
+        <div style="font-size: 0.95rem; font-weight: 700; color: var(--coral); margin-bottom: 10px;">
+          Resumen visual del artículo
+        </div>
+        <img
+          src={entry.data.infographic.startsWith("/") ? url(entry.data.infographic) : entry.data.infographic}
+          alt={entry.data.infographicAlt || entry.data.title}
+          width="1920"
+          height="1080"
+          decoding="async"
+          class="media-frame"
+        />
+        {entry.data.infographicAlt && (
+          <figcaption style="font-size: 0.9rem; color: var(--muted); margin-top: 10px; text-align: center;">
+            {entry.data.infographicAlt}
+          </figcaption>
+        )}
+      </figure>
+    )}
 
     {(entry.data.tags || []).length > 0 && (
       <div style="margin: 28px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
