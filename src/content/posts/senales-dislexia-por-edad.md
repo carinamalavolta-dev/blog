@@ -3,7 +3,7 @@ title: "¿Cómo saber si mi hijo/a tiene dislexia? Señales por edad"
 published: 2026-12-07
 description: "Señales de alerta de dislexia en preescolar, primaria y adolescencia, qué es normal en el aprendizaje de la lectura y cuándo consultar."
 image: "/img/cover-06-senales-dislexia.png"
-coverAlt: "Señales posibles de dislexia en preescolar, primaria y adolescencia."
+coverAlt: "Infografía que compara la variación habitual al aprender a leer (que cede hacia los 7 u 8 años) frente a las señales persistentes de dislexia como lectura agotadora y brecha entre lo oral y lo escrito."
 tags: ["Dislexia", "Escuela", "Crianza"]
 category: "Psicopedagogía"
 resourceTitle: "Guía gratuita: Cuando ayudar con el colegio duele"

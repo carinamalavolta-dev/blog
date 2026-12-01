@@ -3,7 +3,7 @@ title: "Antes de decir \"TDAH\": por qué una evaluación médica previa es part
 published: 2026-11-29
 description: "La inatención, la inquietud o la irritabilidad en la infancia no siempre responden al TDAH ni a falta de límites. Una revisión clínica (Sadek, 2023) señala que trastornos del sueño, déficits sensoriales, déficit de hierro o crisis de ausencia pueden imitarlo."
 image: "/img/cover-02-antes-de-decir-tdah.png"
-coverAlt: "Esquema visual de factores físicos y sensoriales a revisar antes de un diagnóstico de TDAH según Sadek (2023)."
+coverAlt: "Infografía comparativa entre realizar un chequeo médico previo ante síntomas de inquietud (que detecta causas físicas tratables) frente a etiquetar sin descartar sueño, visión, audición o salud general."
 tags: ["TDAH", "Evaluación Médica", "Evidencia"]
 category: "Psicopedagogía"
 resourceTitle: "Guía de preguntas para llevar al pediatra antes de una evaluación"

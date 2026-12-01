@@ -3,7 +3,7 @@ title: "Dislexia en el aula: qué adaptaciones concretas pedir en la escuela sin
 published: 2026-11-27
 description: "Pedir adaptaciones escolares para la dislexia no es pedir privilegios ni bajar la exigencia: es garantizar igualdad de acceso al aprendizaje mediante formato legible, tiempo extra y evaluación oral complementaria."
 image: "/img/cover-03-dislexia-adaptaciones.png"
-coverAlt: "4 apoyos simples de acceso en el aula para estudiantes con dislexia."
+coverAlt: "Infografía comparativa en dislexia: en un aula con ajustes simples de acceso baja la fatiga lectora, mientras que sin adaptaciones crece el agotamiento y el estudiante rinde menos de lo que sabe."
 tags: ["Dislexia", "Escuela", "Adaptaciones"]
 category: "Psicopedagogía y Escuela"
 faqs:

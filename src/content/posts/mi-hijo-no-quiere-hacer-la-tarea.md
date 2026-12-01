@@ -3,7 +3,7 @@ title: "Mi hijo no quiere hacer la tarea: causas y qué probar"
 published: 2026-12-21
 description: "¿Peleas por la tarea todos los días? Conocé las causas más frecuentes de la resistencia al estudio y estrategias prácticas para acompañar sin pelear."
 image: "/img/cover-08-no-quiere-tarea.png"
-coverAlt: "Qué suele haber detrás del no quiero hacer la tarea y cómo acompañar en casa."
+coverAlt: "Infografía sobre tareas escolares: ofrecer merienda, pausa y dividir en partes baja la resistencia, mientras que insistir bajo cansancio escala a frustración y llanto."
 tags: ["Tareas Escolares", "Crianza", "Burnout Parental"]
 category: "Psicología y Crianza"
 resourceTitle: "Guía gratuita: Cuando ayudar con el colegio duele"

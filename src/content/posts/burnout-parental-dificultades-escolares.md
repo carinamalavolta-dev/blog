@@ -3,7 +3,7 @@ title: "Burnout parental y dificultades escolares: cómo detectar el agotamiento
 published: 2026-11-30
 description: "El burnout parental ocurre cuando las demandas cotidianas de crianza, tareas y gestión escolar superan de forma sostenida los recursos emocionales de madres y padres. Detectarlo a tiempo permite intervenir con límites claros y apoyos reales."
 image: "/img/cover-01-burnout-parental.png"
-coverAlt: "Esquema visual: 3 señales tempranas de burnout parental y cómo bajar la sobrecarga diaria."
+coverAlt: "Infografía comparativa entre el cansancio habitual, cuya curva de agotamiento baja tras descansar el fin de semana, y el burnout parental, donde el agotamiento sigue subiendo con irritabilidad y piloto automático."
 tags: ["Burnout Parental", "Crianza", "Escuela"]
 category: "Psicología y Crianza"
 resourceTitle: "Checklist de Evaluación: Dislexia y Burnout Parental"
