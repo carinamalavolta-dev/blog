@@ -38,11 +38,10 @@ Reglas fijas en todas las infografías: todo centrado con márgenes simétricos,
 
 ---
 
-## Capa 3: Carrusel de Instagram de 4 Láminas (`1080×1350` px, 4:5)
+## Capa 3: Carrusel Editorial Ilustrado de 4 Láminas (`1080×1350` px, 4:5)
 
-- Margen de seguridad de `90px` en todos los bordes.
-- Elementos fijos (categoría, paginador `1/4`–`4/4`, firma `@lapsicopecientifica · Lic. Carina Malavolta`) siempre en la misma posición.
-- Lámina 1 (`#FAF6EE`): gancho `96px` + `"Deslizá →"`.
-- Lámina 2 (`#E4EDE8`): Concepto A `64px`, gráfico + 2 señales `44px` (máx. 8 palabras c/u).
-- Lámina 3 (`#F5E2DC`): Concepto B `64px`, gráfico + 3 señales `44px` (máx. 8 palabras c/u).
-- Lámina 4 (`#FAF6EE`): franja oscura `#1F3A47` con mensaje clave `48px` + invitación a guardar o compartir.
+- Marco editorial interno sutil (`inset: 34px`), encabezado fijo (etiqueta pill + paginador `01/04`–`04/04` con puntos de avance) y pie fijo (`@lapsicopecientifica` + `Lic. Carina Malavolta · Psicopedagogía`).
+- **Lámina 1 (`#FAF6EE` — Portada):** titular `Lora` (`70–74px`) con énfasis en cursiva terracota (`#A24B35`), bajada corta, **ilustración de portada editorial integrada** (`mix-blend-mode: multiply` sobre `#FAF6EE`) y botón `Deslizá →`.
+- **Lámina 2 (`#FAF6EE` + tarjetas `#F5E2DC`):** datos verificados con barras de progreso reales, micro-íconos en tinta y acuarela y viñeta decorativa sutil arriba a la derecha.
+- **Lámina 3 (`#E4EDE8` + tarjetas `#FAF6EE`):** 3 apoyos o perfiles numerados con micro-ilustraciones en tinta y acuarela + detalle botánico suave.
+- **Lámina 4 (`#FAF6EE` — Cierre / Idea clave):** viñeta ilustrada limpia (sin placas azules pesadas), **cita editorial moderada (`36px` `Lora` cursiva con filete lateral terracota)** y **bloque inferior compacto 2×2 alineado** (`Guardalo` y `Compartilo` arriba, alineados con `Nota completa en la bio` e **ícono de WhatsApp + `+54 11 6829 5601`** abajo).
