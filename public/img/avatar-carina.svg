@@ -1,29 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280">
-  <defs>
-    <radialGradient id="warmBg" cx="50%" cy="40%" r="65%">
-      <stop offset="0%" stop-color="#FBF7F1"/>
-      <stop offset="100%" stop-color="#F3EADF"/>
-    </radialGradient>
-  </defs>
-  <!-- Círculo base cálido -->
-  <circle cx="140" cy="140" r="136" fill="url(#warmBg)"/>
-  <!-- Doble aro delicado -->
-  <circle cx="140" cy="140" r="124" fill="none" stroke="#E6DCCF" stroke-width="2"/>
-  <circle cx="140" cy="140" r="115" fill="none" stroke="#A5543F" stroke-width="1.4" stroke-dasharray="3 5" opacity="0.65"/>
-
-  <!-- Ramita botánica superior sutil (crecimiento y cuidado) -->
-  <g fill="none" stroke="#A5543F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M140 66 C140 52, 140 46, 140 42"/>
-    <path d="M140 58 C128 54, 122 46, 125 39 C133 40, 138 48, 140 58 Z" fill="#F8E9E3"/>
-    <path d="M140 58 C152 54, 158 46, 155 39 C147 40, 142 48, 140 58 Z" fill="#F8E9E3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="280" height="280">
+  <rect width="1080" height="1080" fill="#FAF6EE"/>
+  <circle cx="540" cy="540" r="440" fill="none" stroke="#E2D6C5" stroke-width="5"/>
+  <g fill="none" stroke="#3F6F61" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M540 262 L540 206"/>
+    <path d="M540 236 C500 226 480 202 488 176 C516 180 534 204 540 236 Z" fill="#E4EDE8"/>
+    <path d="M540 236 C580 226 600 202 592 176 C564 180 546 204 540 236 Z" fill="#E4EDE8"/>
   </g>
-
-  <!-- Monograma editorial CM entrelazado con elegancia -->
-  <text x="140" y="164" text-anchor="middle" font-family="'Lora', Georgia, 'Times New Roman', serif" font-size="78" font-weight="500" letter-spacing="2" fill="#1F3A4A">CM</text>
-
-  <!-- Libro abierto / ondas suaves al pie -->
-  <g fill="none" stroke="#A5543F" stroke-width="2.2" stroke-linecap="round">
-    <path d="M92 198 Q116 188 140 198 Q164 188 188 198"/>
-    <path d="M104 208 Q122 201 140 208 Q158 201 176 208" stroke="#1F3A4A" stroke-width="1.5" opacity="0.45"/>
-  </g>
+  <text x="540" y="572" text-anchor="middle" font-family="'Lora', Georgia, serif" font-size="340" font-weight="600" letter-spacing="6" fill="#1F3A47">CM</text>
+  <rect x="500" y="626" width="80" height="5" rx="2.5" fill="#A24B35"/>
+  <text x="540" y="722" text-anchor="middle" font-family="'Nunito', system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="6" fill="#3F6F61">PSICOPEDAGOGÍA</text>
+  <text x="540" y="790" text-anchor="middle" font-family="'Nunito', system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="10" fill="#A24B35">UNICISTA</text>
 </svg>

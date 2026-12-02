@@ -46,14 +46,19 @@ export const navBarConfig: NavBarConfig = {
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "/img/avatar-carina.svg",
+	avatar: "/img/avatar-carina.jpg",
 	name: "Lic. Prof. Psicopedagoga Carina Malavolta",
-	bio: "Psicopedagogía, Psicología y Coaching Familiar. Acompaño a familias y escuelas desde una mirada integral y basada en evidencia.",
+	bio: "Psicopedagogía unicista, Psicología y Coaching Familiar. Acompaño a familias y escuelas desde una mirada integral y basada en evidencia.",
 	links: [
 		{
 			name: "WhatsApp Consultas",
 			icon: "fa6-brands:whatsapp",
 			url: "https://wa.me/5491168295601?text=Hola%20Carina,%20quiero%20consultar%20por%20una%20entrevista%20inicial.",
+		},
+		{
+			name: "Facebook @lapsicopecientifica",
+			icon: "fa6-brands:facebook",
+			url: "https://www.facebook.com/lapsicopecientifica",
 		},
 		{
 			name: "Instagram @lapsicopecientifica",

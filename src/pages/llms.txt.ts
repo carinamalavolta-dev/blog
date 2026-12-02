@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
 		`- Firmante: ${profileConfig.name}`,
 		`- Bio: ${profileConfig.bio}`,
 		"- WhatsApp consultas: +54 11 6829 5601 (https://wa.me/5491168295601)",
-		"- Instagram / TikTok: @lapsicopecientifica",
+		"- Facebook / Instagram / TikTok: @lapsicopecientifica (https://www.facebook.com/lapsicopecientifica)",
 		"",
 		"## Artículos publicados",
 		...posts.map(
