@@ -16,9 +16,11 @@ async function getRawSortedPosts() {
 	const allBlogPosts = await getCollection("posts", ({ data }) => isPostVisible(data));
 
 	const sorted = allBlogPosts.sort((a, b) => {
-		const dateA = new Date(a.data.published);
-		const dateB = new Date(b.data.published);
-		return dateA > dateB ? -1 : 1;
+		const pinnedDiff = (b.data.pinned ? 1 : 0) - (a.data.pinned ? 1 : 0);
+		if (pinnedDiff !== 0) return pinnedDiff;
+		const dateA = new Date(a.data.published).getTime();
+		const dateB = new Date(b.data.published).getTime();
+		return dateB - dateA;
 	});
 	return sorted;
 }

@@ -58,7 +58,7 @@ const avatarFallbackUrl = url("/img/avatar-carina.svg");
   {heroPost && (
     <article style="margin-bottom: 16px;">
       <div style="font-size: 0.95rem; font-weight: 700; color: var(--coral); margin-bottom: 6px;">
-        Artículo destacado
+        {heroPost.data.pinned ? "📌 Artículo fijado · Por dónde empezar" : "Artículo destacado"}
       </div>
       <h1 style="font-size: 2rem; line-height: 1.26; margin: 0 0 10px; color: var(--slate);">
         <a href={getPostUrlBySlug(heroPost.slug)} style="color: var(--slate);">
@@ -157,6 +157,7 @@ const avatarFallbackUrl = url("/img/avatar-carina.svg");
                 {post.data.category || "Psicopedagogía"}
               </a>
               &nbsp;·&nbsp; {formatDateLongEs(post.data.published)}
+              {post.data.pinned && <span style="margin-left: 8px; color: var(--coral); font-weight: 700;">· 📌 Fijado</span>}
               {post.data.resourceTitle && <span style="margin-left: 8px; color: var(--coral);">· 📎 Guía gratuita</span>}
             </div>
             <p style="font-size: 0.98rem; color: var(--text-body); margin: 0;">

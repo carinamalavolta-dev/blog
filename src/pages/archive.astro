@@ -20,6 +20,7 @@ const posts = await getSortedPosts();
       <article style="border-bottom: 1px solid var(--border); padding-bottom: 24px;">
         <div class="meta-line" style="margin: 0 0 6px;">
           {formatDateLongEs(post.data.published)} &nbsp;·&nbsp; {post.data.category || "Psicopedagogía"}
+          {post.data.pinned && <span style="margin-left: 8px; color: var(--coral); font-weight: 700;">· 📌 Fijado</span>}
           {post.data.resourceTitle && <span style="margin-left: 8px; color: var(--coral);">· 📎 Incluye guía gratuita</span>}
         </div>
         <h2 style="font-size: 1.35rem; margin: 0 0 8px;">
