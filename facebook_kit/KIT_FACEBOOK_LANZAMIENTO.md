@@ -48,28 +48,48 @@ Entrá a tu Facebook personal → **Menú → Páginas → Crear nueva página**
 
 ---
 
-## 3. Post Fijado de Bienvenida (publicar hoy y tocar "Fijar publicación")
+## 3. Post Fijado Oficial: Psicopedagogía Unicista (publicar hoy y tocar "Fijar publicación")
 
-- **Imagen a subir:** `blog/public/img/portada-01-burnout-parental.png`
+- **Formato recomendado (Álbum / Carrusel 4 láminas `1080×1350`, 🔄 Apto FB + IG):**
+  1. `blog/instagram_posts/carrusel_00_psicopedagogia_unicista/lamina_1_portada.png`
+  2. `blog/instagram_posts/carrusel_00_psicopedagogia_unicista/lamina_2_dos_capas.png`
+  3. `blog/instagram_posts/carrusel_00_psicopedagogia_unicista/lamina_3_interdisciplina.png`
+  4. `blog/instagram_posts/carrusel_00_psicopedagogia_unicista/lamina_4_cierre.png`
+  *(Alternativa si preferís subir 1 sola imagen de portada: `blog/public/img/portada-00-psicopedagogia-unicista.png`).*
 
-**Copy para Facebook:**
-> Bienvenidas y bienvenidos a **La Psicope Científica** 🌿
+**Copy para Facebook (fijar en tu Página):**
+> 📌 **Por dónde empezar en La Psicope Científica: ¿qué es la psicopedagogía unicista y por qué miro al niño completo?**
 >
-> Soy **Carina Malavolta**, Licenciada y Profesora en Psicopedagogía. Trabajo desde la **psicopedagogía unicista**, una mirada integral basada en evidencia científica que no se queda solo en el cuaderno: analiza cómo se cruzan el aprendizaje, las emociones, el descanso, los hábitos alimentarios y los aspectos físicos y fisiológicos de cada chico y su familia.
+> Cuando un niño no lee con fluidez, no sostiene la atención o explota cada tarde frente al cuaderno, la pregunta habitual es: *¿qué le pasa con el aprendizaje?* Es una buena pregunta, pero a veces se queda corta. Yo suelo empezar por otra: **¿qué más está pasando en este niño y en su familia?**
 >
-> Acá vas a encontrar información clara, bajada a tierra y sin culpa parental sobre dislexia, TDAH, tareas escolares, límites y bienestar familiar: qué observar, qué consultar con otros profesionales de la salud cuando hace falta y qué pequeños cambios sí alivian el clima en casa.
+> Prefiero decirlo con claridad: *"psicopedagogía unicista"* no existe como categoría formal ni reemplaza un diagnóstico médico; es el nombre que propongo para el modo de abordaje que fui construyendo en mi práctica con familias y escuelas.
 >
-> Todos los lunes publico un nuevo artículo en el blog, y además preparé un **Checklist gratuito sobre señales escolares y burnout parental** para ayudarte a ordenar lo que estás viendo.
+> Me apoyo en el enfoque sistémico —porque ningún niño aprende en el vacío— y le sumo **dos capas más**:
+> 🌿 **El cuerpo también aprende:** sueño, alimentación, visión, audición y estado de salud general.
+> 🏡 **La historia transgeneracional de su familia:** qué se vivió y qué mandatos circulan sobre la escuela y el error (sin buscar culpables, para aliviar la tensión en casa).
 >
-> 💬 Si querés la guía completa o consultar por orientación familiar, comentá **"GUÍA"** o escribime directo por WhatsApp al **+54 11 6829 5601**.
+> Toda conducta o dificultad es resultado de múltiples factores en interacción. Cuando aparecen indicios físicos o alimentarios, oriento la interconsulta y trabajo en red con pediatras, médicos, nutricionistas y fonoaudiólogos.
 >
-> *(El contenido de esta página es informativo y educativo; no reemplaza una evaluación profesional individual).*
+> 📖 Todos los miércoles y viernes publico un nuevo artículo en el blog, y este manifiesto quedó fijado al inicio para quienes llegan por primera vez.
 >
-> #psicopedagogia #bienestarfamiliar #crianzaconciencia
+> 💬 Si te quedaron dudas sobre dislexia, TDAH, dificultades escolares o desgaste en casa, comentá **"ENTREVISTA"** o escribime por WhatsApp al **+54 11 6829 5601**.
+>
+> *(El contenido de este posteo es informativo y educativo; no reemplaza una evaluación, diagnóstico ni tratamiento profesional individual).*
+>
+> #psicopedagogiaunicista #psicopedagogia #crianzaconciencia #dislexia #tdah #bienestarfamiliar
 
-**Primer comentario (pegalo ni bien se publique):**
-> 📖 Podés leer los artículos del blog acá: https://carinamalavolta-dev.github.io/blog/
-> 💬 Consultas y guía gratuita por WhatsApp: https://wa.me/5491168295601
+**Primer comentario (pegalo ni bien se publique, así no pierde alcance):**
+> 📖 Leé el artículo completo fijado al inicio del blog (con ejemplos y preguntas frecuentes): https://carinamalavolta-dev.github.io/blog/posts/psicopedagogia-unicista-nino-completo/
+> 🌐 Portada del blog y guía gratuita: https://carinamalavolta-dev.github.io/blog/
+> 💬 Consultas por entrevista inicial en WhatsApp: https://wa.me/5491168295601
+
+**Versión corta para fijar en Instagram (`@lapsicopecientifica`, mismo carrusel de 4 láminas):**
+> 📌 **Por dónde empezar:** ¿qué es la **psicopedagogía unicista** y por qué miro al niño completo? Deslizá 👉
+>
+> El niño no es un cuaderno con dificultades: es una persona completa en la que se cruzan su entorno (familia y escuela), su cuerpo (sueño, visión, audición, alimentación) y la historia de su familia. Sin culpas ni soluciones mágicas, con trabajo interdisciplinario.
+>
+> 📖 Dejé el artículo completo fijado al inicio del blog (link en la bio) o escribime por WhatsApp para coordinar una entrevista inicial. *(Contenido informativo; no reemplaza evaluación profesional).*
+> #psicopedagogiaunicista #psicopedagogia #crianza #familias #dislexia #tdah
 
 ---
 
