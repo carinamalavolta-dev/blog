@@ -23,3 +23,11 @@ Muchas familias sienten que cada reunión escolar es una batalla cuesta arriba. 
 2. **Evaluaciones orales o consignas breves:** verificar que comprendió la pregunta antes de calificar un error de lectura.
 3. **Tiempo adicional o menor cantidad de ítems repetitivos:** priorizar calidad de razonamiento sobre volumen de copia.
 4. **Tipografía limpia, interlineado amplio y uso de apoyos:** permitir calculadora en problemas de razonamiento o corrector ortográfico según la etapa.
+
+## Fuentes verificadas
+
+- Snowling, M. J., Hulme, C., & Nation, K. (2020). *Defining and understanding dyslexia: past, present and future*. Oxford Review of Education, 46(4), 501–513. DOI: `10.1080/03054985.2020.1765756` · PMID: `32939103` · PMCID: `PMC7455053`. *(Nivel D / revisión experta).*
+- Livingston, E. M., Siegel, L. S., & Ribary, U. (2018). *Developmental dyslexia: emotional impact and consequences*. Australian Journal of Learning Difficulties, 23(2), 107–135. DOI: `10.1080/19404158.2018.1479975`. *(Nivel C / revisión narrativa).*
+- Pearson, R. (2017). *Dislexia: Una forma diferente de leer*. Buenos Aires: Paidós. · Reid, G., & Green, S. (2007). *100 Ideas for Supporting Pupils with Dyslexia*. Continuum. *(Referencias clínicas y pedagógicas).*
+
+*Este artículo es informativo y no reemplaza la evaluación de un profesional de la salud.*

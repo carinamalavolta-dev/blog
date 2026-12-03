@@ -1,6 +1,6 @@
 ---
 title: "Cuando una madre descubre su propio TDAH después de años de exigirse en silencio"
-published: 2027-01-04
+published: 2026-12-23
 description: "Muchos diagnósticos de TDAH en mujeres llegan tarde, tras años de confusión con ansiedad, depresión o culpa materna. Qué muestra el informe 2026 de Understood.org sobre salud mental, sueño y los tres apoyos que sí se asocian con mayor bienestar."
 image: "/img/portada-11-mujeres-madres-tdah.png"
 coverAlt: "Ilustración editorial en tinta y acuarela de una mujer sentada con un cuaderno abierto mientras un ovillo de hilos oscuros se desenreda suavemente en líneas claras y hojas verdes y terracota, simbolizando el paso de la culpa invisible a la claridad."

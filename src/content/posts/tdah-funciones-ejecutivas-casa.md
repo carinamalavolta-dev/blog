@@ -25,4 +25,11 @@ Son el "director de orquesta" del cerebro: permiten planificar, iniciar una acci
 
 1. **Regla de los 3 pasos visibles:** en lugar de decir *"ordená tu cuarto y prepará la mochila"*, dejá una tarjeta visual con 3 acciones concretas.
 2. **Temporizadores visuales:** el tiempo en el TDAH suele sentirse como "ahora" o "nunca". Un reloj de arena o temporizador en pantalla vuelve tangible cuánto falta.
-3. **Arranque acompañado (body doubling):** sentarse 5 minutos al lado sin corregir ni apurar reduce la parálisis inicial frente a una hoja en blanco.
+3. **Arranque acompañado (body doubling):** sentarse 5 minutos al lado sin corregir ni apurar suele ayudar en la práctica clínica a reducir la parálisis inicial frente a una hoja en blanco *(estrategia conductual de uso extendido con evidencia clínica en estudio)*.
+
+## Fuentes verificadas
+
+- Barkley, R. A. (1997). *Behavioral inhibition, sustained attention, and executive functions: Constructing a unifying theory of ADHD*. Psychological Bulletin, 121(1), 65–94. DOI: `10.1037/0033-2909.121.1.65` · PMID: `9000892`. *(Modelo teórico de referencia).*
+- Faraone, S. V., Banaschewski, T., Coghill, D., et al. (2021). *The World Federation of ADHD International Consensus Statement: 208 Evidence-based conclusions about the disorder*. Neuroscience & Biobehavioral Reviews, 128, 789–818. DOI: `10.1016/j.neubiorev.2021.01.022` · PMID: `33556350` · PMCID: `PMC8444983`. *(Nivel A/D: consenso internacional basado en evidencia).*
+
+*Este artículo es informativo y no reemplaza la evaluación de un profesional de la salud.*

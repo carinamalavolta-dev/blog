@@ -1,0 +1,138 @@
+---
+import EditorialLayout from "@layouts/EditorialLayout.astro";
+import { getSortedPosts } from "@utils/content-utils";
+import { formatDateLongEs } from "@utils/date-utils";
+import { getPostUrlBySlug } from "@utils/url-utils";
+
+const posts = await getSortedPosts();
+const metricsPayload = posts.map((p) => ({
+	slug: p.slug,
+	title: p.data.title,
+	category: p.data.category || "Psicopedagogía",
+	date: formatDateLongEs(p.data.published),
+	url: getPostUrlBySlug(p.slug),
+}));
+---
+
+<EditorialLayout
+  title="Tablero interno de interés"
+  description="Ranking privado de artículos según votos 'Me sirvió' de las familias."
+  noindex={true}
+>
+  <section class="article-column">
+    <p class="section-kicker" style="margin: 0 0 8px;">Panel privado · No indexado</p>
+    <h1 style="font-size: 2rem; line-height: 1.25; margin: 0 0 12px; color: var(--slate);">
+      Qué temas generan más interés
+    </h1>
+    <p style="font-size: 1rem; color: var(--muted); margin: 0 0 24px;">
+      Consulta en vivo los votos <strong>«Me sirvió»</strong> de todos los artículos publicados (sin cookies ni datos personales). Usalo para decidir qué temas profundizar en el blog y en carruseles.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px;">
+      <div style="background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px;">
+        <div style="font-size: 0.88rem; color: var(--muted); font-weight: 700;">Artículos publicados</div>
+        <div id="m-total-posts" style="font-family: 'Lora', serif; font-size: 1.9rem; font-weight: 700; color: var(--slate);">{metricsPayload.length}</div>
+      </div>
+      <div style="background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px;">
+        <div style="font-size: 0.88rem; color: var(--muted); font-weight: 700;">Votos totales («Me sirvió»)</div>
+        <div id="m-total-votes" style="font-family: 'Lora', serif; font-size: 1.9rem; font-weight: 700; color: var(--coral);">…</div>
+      </div>
+      <div style="background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px;">
+        <div style="font-size: 0.88rem; color: var(--muted); font-weight: 700;">Tema más valorado</div>
+        <div id="m-top-cat" style="font-family: 'Lora', serif; font-size: 1.15rem; font-weight: 700; color: var(--slate); margin-top: 6px;">Cargando…</div>
+      </div>
+    </div>
+
+    <div style="background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 28px;">
+      <h2 style="font-size: 1.25rem; margin: 0 0 14px; color: var(--slate);">Interés por categoría</h2>
+      <div id="m-cat-bars" style="display: flex; flex-direction: column; gap: 12px; font-size: 0.96rem; color: var(--muted);">
+        Consultando contadores en vivo…
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+      <h2 style="font-size: 1.35rem; margin: 0; color: var(--slate);">Ranking por artículo</h2>
+      <button type="button" id="m-refresh" class="cta-outline" style="padding: 8px 18px; min-height: 40px; font-size: 0.92rem;">
+        Actualizar ahora
+      </button>
+    </div>
+
+    <div id="m-ranking" style="display: flex; flex-direction: column; gap: 14px;">
+      <p style="color: var(--muted);">Consultando votos en vivo…</p>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ metricsPayload }}>
+    const NS = "carinamalavolta-blog";
+    async function loadMetrics() {
+      const rankEl = document.getElementById("m-ranking");
+      const totalEl = document.getElementById("m-total-votes");
+      const catEl = document.getElementById("m-cat-bars");
+      const topCatEl = document.getElementById("m-top-cat");
+      if (!rankEl) return;
+
+      const results = await Promise.all(
+        metricsPayload.map(async (item) => {
+          try {
+            const res = await fetch("https://abacus.jasoncameron.dev/get/" + NS + "/" + encodeURIComponent(item.slug));
+            if (res.ok) {
+              const data = await res.json();
+              return { ...item, votes: typeof data.value === "number" ? data.value : 0 };
+            }
+          } catch {}
+          return { ...item, votes: 0 };
+        })
+      );
+
+      results.sort((a, b) => b.votes - a.votes);
+      const totalVotes = results.reduce((acc, r) => acc + r.votes, 0);
+      if (totalEl) totalEl.textContent = String(totalVotes);
+
+      const catTotals = {};
+      for (const r of results) {
+        catTotals[r.category] = (catTotals[r.category] || 0) + r.votes;
+      }
+      const catRows = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      if (topCatEl) {
+        topCatEl.textContent = totalVotes > 0 && catRows[0] ? catRows[0][0] : "Aún sin votos";
+      }
+      if (catEl) {
+        const maxCat = Math.max(1, ...catRows.map((c) => c[1]));
+        catEl.innerHTML = catRows
+          .map(([name, v]) => {
+            const pct = totalVotes > 0 ? Math.round((v / maxCat) * 100) : 0;
+            return (
+              '<div>' +
+                '<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-weight:700;color:#1F3A4A;">' +
+                  '<span>' + name + '</span>' +
+                  '<span style="color:#A5543F;">' + v + ' votos</span>' +
+                '</div>' +
+                '<div style="height:10px;border-radius:999px;background:#E6DCCF;overflow:hidden;">' +
+                  '<div style="height:100%;width:' + pct + '%;background:#A5543F;border-radius:999px;"></div>' +
+                '</div>' +
+              '</div>'
+            );
+          })
+          .join("");
+      }
+
+      rankEl.innerHTML = results
+        .map(
+          (r, i) =>
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;background:#FBF7F1;border:1px solid #E6DCCF;border-radius:16px;">' +
+              '<div>' +
+                '<div style="font-size:0.86rem;color:#5C6B73;margin-bottom:4px;">#' + (i + 1) + ' · ' + r.category + ' · ' + r.date + '</div>' +
+                '<a href="' + r.url + '" style="font-family:Lora,serif;font-weight:700;font-size:1.05rem;color:#1F3A4A;">' + r.title + '</a>' +
+              '</div>' +
+              '<div style="flex-shrink:0;padding:8px 16px;border-radius:999px;background:' + (r.votes > 0 ? '#F8E9E3' : '#F3EADF') + ';color:' + (r.votes > 0 ? '#A5543F' : '#5C6B73') + ';font-weight:700;font-size:0.98rem;">' +
+                '👍 ' + r.votes +
+              '</div>' +
+            '</div>'
+        )
+        .join("");
+    }
+
+    loadMetrics();
+    document.getElementById("m-refresh")?.addEventListener("click", loadMetrics);
+  </script>
+</EditorialLayout>

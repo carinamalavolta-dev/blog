@@ -1,6 +1,6 @@
 ---
 title: "Los 5 perfiles de crianza ante las dificultades escolares (y por qué en pareja casi nunca coinciden)"
-published: 2026-12-28
+published: 2026-12-16
 description: "Más de la mitad de las familias con hijos que aprenden distinto no sabe por dónde empezar, y dentro de una misma pareja suelen convivir miradas opuestas. Qué halló el estudio Parenting Mindsets de Understood.org (2024) y tres acuerdos concretos para volver a jugar en equipo."
 image: "/img/portada-10-perfiles-crianza-pareja.png"
 coverAlt: "Ilustración editorial en tinta y acuarela de dos senderos distintos, uno verde salvia y otro terracota, que convergen suavemente en las raíces de un árbol joven, simbolizando dos miradas parentales que trabajan en equipo."

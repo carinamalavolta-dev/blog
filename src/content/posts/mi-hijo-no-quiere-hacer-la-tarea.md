@@ -1,6 +1,6 @@
 ---
 title: "Mi hijo no quiere hacer la tarea: causas y qué probar"
-published: 2026-12-21
+published: 2026-12-09
 description: "¿Peleas por la tarea todos los días? Conocé las causas más frecuentes de la resistencia al estudio y estrategias prácticas para acompañar sin pelear."
 image: "/img/portada-08-no-quiere-tarea.png"
 coverAlt: "Ilustración editorial en tinta y acuarela de una mochila escolar cerrada bajo una pequeña nube de lluvia junto a una taza tibia humeante y un cuaderno abierto iluminado."
@@ -52,4 +52,11 @@ Conviene pedir ayuda profesional si:
 
 **Si querés pensar juntos qué está pasando en tu casa**, [escribime por WhatsApp para coordinar una entrevista inicial](https://wa.me/5491168295601?text=Hola%20Carina,%20le%C3%AD%20tu%20art%C3%ADculo%20sobre%20las%20tareas%20y%20quiero%20consultar%20por%20una%20entrevista%20inicial.).
 
-*Este contenido es informativo y no reemplaza una evaluación profesional individual.*
+## Fuentes verificadas
+
+- Pressman, R. M., Sugarman, D. B., Nemon, M. L., et al. (2015). *Homework and Family Stress: With Consideration of Parents' Self Confidence, Educational Level, and Cultural Background*. The American Journal of Family Therapy, 43(4), 297–313. DOI: `10.1080/01926187.2015.1061407`. *(Nivel C).*
+- Patall, E. A., Cooper, H., & Robinson, J. C. (2008). *Parent Involvement in Homework: A Research Synthesis*. Review of Educational Research, 78(4), 1039–1101. DOI: `10.3102/0034654308325185`. *(Nivel A / síntesis).*
+- Bonifacci, P., Massi, L., Pignataro, V., Zocco, S., & Chiodo, S. (2019). *Parenting Stress and Broader Phenotype in Parents of Children with ADHD, Dyslexia or Typical Development*. IJERPH, 16(11), 1878. DOI: `10.3390/ijerph16111878` · PMID: `31141931` · PMCID: `PMC6603552`. *(Nivel C).*
+- Greene, R. W. (2013). *El Niño Explosivo* (4ª ed.). *(Marco clínico de resolución colaborativa).*
+
+*Este artículo es informativo y no reemplaza la evaluación de un profesional de la salud.*

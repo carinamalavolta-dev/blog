@@ -1,9 +1,9 @@
-name: Publicar Blog Semanal (SEO + GEO)
+name: Publicar Blog Miércoles y Viernes (SEO + GEO)
 
 on:
   schedule:
-    # Todos los lunes a las 09:00 ART (12:00 UTC)
-    - cron: '0 12 * * 1'
+    # Todos los miércoles y viernes a las 09:00 ART (12:00 UTC)
+    - cron: '0 12 * * 3,5'
   push:
     branches: [main]
   workflow_dispatch:

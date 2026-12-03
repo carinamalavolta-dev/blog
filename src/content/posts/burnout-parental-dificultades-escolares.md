@@ -32,3 +32,11 @@ Desde la psicología clínica y el acompañamiento familiar, hay tres indicadore
 - **Recortar la jornada de tareas en casa:** si una actividad lleva más de 30–40 minutos de conflicto, el problema no es falta de esfuerzo; requiere ajuste de estrategia o diálogo con la escuela.
 - **Separar tu rol de madre/padre del rol de docente particular:** proteger el vínculo en casa es prioritario para la autoestima del niño.
 - **Medir tu nivel de carga actual:** antes de sumar nuevas exigencias, evaluá en qué punto estás hoy con la vista previa del checklist al pie de este artículo.
+
+## Fuentes verificadas
+
+- Mikolajczak, M., & Roskam, I. (2018). *A Theoretical and Clinical Framework for Parental Burnout: The Balance Between Risks and Resources (BR²)*. Frontiers in Psychology, 9, 886. PMCID: `PMC6006266`. *(Nivel D / marco teórico y clínico).*
+- Theule, J., Wiener, J., Tannock, R., & Jenkins, J. M. (2013). *Parenting Stress in Families of Children With ADHD: A Meta-Analysis*. Journal of Emotional and Behavioral Disorders, 21(1), 3–17. DOI: `10.1177/1063426610387433`. *(Nivel A / metaanálisis).*
+- Bonifacci, P., Massi, L., Pignataro, V., Zocco, S., & Chiodo, S. (2019). *Parenting Stress and Broader Phenotype in Parents of Children with Attention Deficit Hyperactivity Disorder, Dyslexia or Typical Development*. IJERPH, 16(11), 1878. DOI: `10.3390/ijerph16111878` · PMID: `31141931` · PMCID: `PMC6603552`. *(Nivel C / estudio observacional).*
+
+*Este artículo es informativo y no reemplaza la evaluación de un profesional de la salud.*

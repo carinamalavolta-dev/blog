@@ -28,3 +28,11 @@ Dar opciones acotadas reduce la resistencia: *"¿Preferís empezar a las 17:00 d
 ## Acuerdo 3: Una sola corrección por vez
 
 Corregir ortografía, prolijidad y contenido al mismo tiempo satura la memoria de trabajo. Elegí un único foco por sesión y celebrá el esfuerzo sostenido, no solo la perfección del resultado.
+
+## Fuentes verificadas
+
+- Pressman, R. M., Sugarman, D. B., Nemon, M. L., et al. (2015). *Homework and Family Stress: With Consideration of Parents' Self Confidence, Educational Level, and Cultural Background*. The American Journal of Family Therapy, 43(4), 297–313. DOI: `10.1080/01926187.2015.1061407`. *(Nivel C / estudio observacional sobre carga de tareas y estrés familiar).*
+- Patall, E. A., Cooper, H., & Robinson, J. C. (2008). *Parent Involvement in Homework: A Research Synthesis*. Review of Educational Research, 78(4), 1039–1101. DOI: `10.3102/0034654308325185`. *(Nivel A / síntesis y metaanálisis).*
+- Mikolajczak, M., & Roskam, I. (2018). *A Theoretical and Clinical Framework for Parental Burnout: The Balance Between Risks and Resources (BR²)*. Frontiers in Psychology, 9, 886. PMCID: `PMC6006266`. *(Nivel D).*
+
+*Este artículo es informativo y no reemplaza la evaluación de un profesional de la salud.*
