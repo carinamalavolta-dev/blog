@@ -106,8 +106,13 @@ const jsonLd = {
 
     {entry.data.infographic && (
       <figure style="margin: 34px 0;">
-        <div style="font-size: 0.95rem; font-weight: 700; color: var(--coral); margin-bottom: 10px;">
-          Resumen visual del artículo
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+          <span style="font-size: 0.95rem; font-weight: 700; color: var(--coral);">
+            Resumen visual del artículo
+          </span>
+          <button type="button" class="zoom-hint-btn js-zoom-btn">
+            🔍 Tocar para ampliar
+          </button>
         </div>
         <img
           src={entry.data.infographic.startsWith("/") ? url(entry.data.infographic) : entry.data.infographic}
@@ -115,7 +120,7 @@ const jsonLd = {
           width="1920"
           height="1080"
           decoding="async"
-          class="media-frame"
+          class="media-frame zoomable-media js-zoomable-img"
         />
         {entry.data.infographicAlt && (
           <figcaption style="font-size: 0.9rem; color: var(--muted); margin-top: 10px; text-align: center;">

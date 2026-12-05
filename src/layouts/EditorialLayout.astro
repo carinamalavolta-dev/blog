@@ -377,6 +377,69 @@ const avatarFallbackUrl = url("/img/avatar-carina.svg");
       border: 1px solid var(--border);
       background: var(--panel);
     }
+    .zoomable-media {
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .zoomable-media:hover {
+      border-color: var(--coral);
+      box-shadow: 0 8px 24px rgba(31, 58, 74, 0.12);
+    }
+    .zoom-hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zoom-hint-btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(20, 32, 38, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .img-lightbox.is-open {
+      display: flex;
+    }
+    .img-lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      background: #FAF6EE;
+    }
+    .img-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      background: #FBF7F1;
+      color: #1F3A4A;
+      border: 1px solid #E6DCCF;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
 
     /* Post List Cards: 1 col mobile, 2 col desktop */
     .post-list-card {
@@ -904,6 +967,54 @@ const avatarFallbackUrl = url("/img/avatar-carina.svg");
         }
       });
     });
+
+    // Lightbox para ampliar infografías e imágenes internas del artículo
+    (() => {
+      const box = document.createElement("div");
+      box.id = "img-lightbox";
+      box.className = "img-lightbox";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "Imagen ampliada");
+      box.innerHTML = '<button type="button" class="img-lightbox-close" aria-label="Cerrar imagen">✕ Cerrar</button><img src="" alt="" />';
+      document.body.appendChild(box);
+
+      const bigImg = box.querySelector("img");
+      const closeBtn = box.querySelector(".img-lightbox-close");
+      const closeBox = () => {
+        box.classList.remove("is-open");
+        document.body.style.overflow = "";
+      };
+      const openBox = (src, alt) => {
+        if (!src || !bigImg) return;
+        bigImg.src = src;
+        bigImg.alt = alt || "";
+        box.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      };
+
+      document.addEventListener("click", (ev) => {
+        const t = ev.target;
+        if (!t || !(t instanceof Element)) return;
+        const imgEl = t.closest(".js-zoomable-img");
+        if (imgEl && imgEl instanceof HTMLImageElement) {
+          openBox(imgEl.currentSrc || imgEl.src, imgEl.alt);
+          return;
+        }
+        const btnEl = t.closest(".js-zoom-btn");
+        if (btnEl) {
+          const targetImg = btnEl.closest("figure")?.querySelector("img");
+          if (targetImg) openBox(targetImg.currentSrc || targetImg.src, targetImg.alt);
+          return;
+        }
+        if (t === box || t === closeBtn) {
+          closeBox();
+        }
+      });
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && box.classList.contains("is-open")) closeBox();
+      });
+    })();
   </script>
 </body>
 </html>
