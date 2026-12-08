@@ -3,7 +3,7 @@ title: "La dislexia en adultos está subdiagnosticada: en qué se nota y cuestio
 published: 2026-12-08
 description: "Por qué muchos adultos llegan sin diagnóstico, qué muestran las fuentes científicas auditadas, en qué señales se nota y el cuestionario ARHQ de la IDA traducido al español."
 image: "/img/portada-15-dislexia-adultos.png"
-coverAlt: "Ilustración editorial en tinta y acuarela de un libro abierto, anteojos de lectura, taza terracota y rama verde sobre un escritorio, con líneas enredadas que se desenredan en cintas suaves."
+coverAlt: "Ilustración editorial en tinta y acuarela de una persona adulta con gesto de agotamiento y frustración en tres situaciones cotidianas: frente a informes y computadora, releyendo un formulario con el celular y sosteniendo una hoja en una reunión."
 tags: ["Dislexia", "Adultos", "Neurodivergencia", "Ley 27306"]
 category: "Psicopedagogía"
 faqs:
