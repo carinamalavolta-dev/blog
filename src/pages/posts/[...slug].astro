@@ -5,6 +5,7 @@ import { getSortedPosts } from "../../utils/content-utils";
 import { formatDateLongEs, formatDateToYYYYMMDD } from "../../utils/date-utils";
 import { slugify } from "../../utils/slugify";
 import { getPostUrlBySlug, url } from "../../utils/url-utils";
+import ArhqScreener from "../../components/ArhqScreener.svelte";
 
 export async function getStaticPaths() {
 	const blogEntries = await getSortedPosts();
@@ -103,6 +104,10 @@ const jsonLd = {
     <div class="article-prose">
       <Content />
     </div>
+
+    {entry.slug === "dislexia-en-adultos-senales-y-cuestionario-ida" && (
+      <ArhqScreener client:load />
+    )}
 
     {entry.data.infographic && (
       <figure style="margin: 34px 0;">
