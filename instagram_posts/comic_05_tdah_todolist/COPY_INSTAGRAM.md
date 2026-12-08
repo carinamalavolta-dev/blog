@@ -1,11 +1,10 @@
 # Post Instagram — TDAH y el peligro de la To-Do List
 
-- **Láminas (`1080×1350`, 4:5):**
+- **Láminas (`1080×1350`, 4:5 — solo 2 imágenes):**
   1. `01_peligro_todolist.jpg`
   2. `02_lista_infinita.jpg`
-  3. `03_fuentes.jpg`
 
-## Copy exacto para Instagram
+## Copy exacto para Instagram (con fuentes incluidas)
 
 ¿Una lista de pendientes ayuda a una persona con TDAH? Depende de cómo sea. Deslizá 👉
 
@@ -25,4 +24,10 @@ Además, en los programas que lo estudiaron, el sistema se practica hasta volver
 
 ℹ️ Información general basada en estudios con muestras chicas y a corto plazo. No reemplaza la consulta con un profesional.
 
-#TDAH #ADHD #Neurodivergencia #Neurodiversidad #FuncionEjecutiva #Organizacion #SaludMental #ConsejosTDAH #Crianza #RelacionesDePareja
+📚 Fuentes:
+• Safren y cols. (2010). JAMA, 304(8): 875-880.
+• Solanto, M. V. et al. (2010). Am J Psychiatry, 167(8): 958-968 (PMID: 20231319).
+• Gawrilow, C. y Gollwitzer, P. (2008). Cognitive Therapy and Research.
+• Revisión Cochrane sobre terapias psicológicas en adultos con TDAH (CD010840).
+
+#TDAH #ADHD #Neurodivergencia #Neurodiversidad #FuncionEjecutiva #Organizacion #SaludMental #ConsejosTDAH #Crianza #RelacionesDePareja #lapsicopecientifica
