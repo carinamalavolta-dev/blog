@@ -149,14 +149,24 @@ Si el puntaje te dio riesgo moderado o significativo, si te sentiste identificad
 
 ---
 
+## Notas técnicas y alcance del cuestionario
+
+- **Sensibilidad, especificidad y margen de error:** el *Adult Reading History Questionnaire (ARHQ)* (Lefly & Pennington, 2000) es un instrumento de autoinforme con respaldo psicométrico en inglés. En estudios sobre su versión abreviada (*ARHQ-Brief*, Feng et al., `PMC8993940`), identificó riesgo de trastorno de lectura con una **sensibilidad del 72,4 % y una especificidad del 81,5 %**, lo que significa que puede arrojar tanto falsos positivos como falsos negativos.
+- **Idioma y validación regional:** la versión publicada por la IDA está en inglés y los puntos de corte originales provienen de muestras angloparlantes. En español existe el cuestionario **ATLAS** (Giménez et al., 2015), validado con población adulta de España; hasta la fecha no contamos con una versión validada específicamente en Argentina, por lo que esta traducción al español rioplatense se ofrece únicamente como guía orientativa.
+- **Prevalencia según el idioma:** las cifras de **15 % a 20 %** suelen citarse en poblaciones de habla inglesa; en lenguas con ortografía más transparente como el español, la tasa de detección clínica formal varía y suele ser menor, aunque las dificultades de fluidez y ortografía persisten.
+
+---
+
 ## Fuentes verificadas
 
-- Snowling, M. J., Hulme, C., & Nation, K. (2020). Defining and understanding dyslexia: past, present and future. *Oxford Review of Education*, 46(4), 501–513. DOI: `10.1080/03054985.2020.1765756` · PMID: `32939103` · PMCID: `PMC7455053`.
-- Livingston, E. M., Siegel, L. S., & Ribary, U. (2018). Developmental dyslexia: emotional impact and consequences. *Australian Journal of Learning Difficulties*, 23(2), 107–135. DOI: `10.1080/19404158.2018.1479975`.
-- Bonifacci, P., Montuschi, M., Lami, L., & Snowling, M. J. (2014). Parents of children with dyslexia: cognitive, emotional and behavioural profile. *Dyslexia*, 20(2), 175–190. DOI: `10.1002/dys.1469` · PMID: `24265066`.
-- Galuschka, K., Ise, E., Krick, K., & Schulte-Körne, G. (2014). Effectiveness of treatment approaches for children and adolescents with reading disabilities: A meta-analysis of randomized controlled trials. *PLoS ONE*, 9(2), e89900. DOI: `10.1371/journal.pone.0089900` · PMID: `24587110` · PMCID: `PMC3935956`.
-- Lefly, D. L., & Pennington, B. F. (2000). Reliability and validity of the Adult Reading History Questionnaire. *Journal of Learning Disabilities*, 33(3), 286–296.
-- International Dyslexia Association (IDA) — *Dyslexia Screener for Adults (ARHQ)*: `https://dyslexiaida.org/screening-for-dyslexia/dyslexia-screener-for-adults/`
-- Ley 27.306 (Argentina, 2016) — Abordaje integral e interdisciplinario de los sujetos que presentan Dificultades Específicas del Aprendizaje (DEA).
+- Snowling, M. J., Hulme, C., & Nation, K. (2020). Defining and understanding dyslexia: past, present and future. *Oxford Review of Education*, 46(4), 501–513. DOI: `10.1080/03054985.2020.1765756` · PMID: `32939103` · PMCID: `PMC7455053`. *(Nivel D / revisión experta).*
+- Livingston, E. M., Siegel, L. S., & Ribary, U. (2018). Developmental dyslexia: emotional impact and consequences. *Australian Journal of Learning Difficulties*, 23(2), 107–135. DOI: `10.1080/19404158.2018.1479975`. *(Nivel A/C / revisión sistemática y estudios observacionales).*
+- Bonifacci, P., Montuschi, M., Lami, L., & Snowling, M. J. (2014). Parents of children with dyslexia: cognitive, emotional and behavioural profile. *Dyslexia*, 20(2), 175–190. DOI: `10.1002/dys.1469` · PMID: `24265066`. *(Nivel C / estudio comparativo observacional).*
+- Galuschka, K., Ise, E., Krick, K., & Schulte-Körne, G. (2014). Effectiveness of treatment approaches for children and adolescents with reading disabilities: A meta-analysis of randomized controlled trials. *PLoS ONE*, 9(2), e89900. DOI: `10.1371/journal.pone.0089900` · PMID: `24587110` · PMCID: `PMC3935956`. *(Nivel A / metaanálisis de ensayos aleatorizados en niños y adolescentes).*
+- Lefly, D. L., & Pennington, B. F. (2000). Reliability and validity of the Adult Reading History Questionnaire. *Journal of Learning Disabilities*, 33(3), 286–296. *(Nivel C / estudio de validación psicométrica).*
+- Feng, L., et al. (2022). Development of an Abbreviated Adult Reading History Questionnaire (ARHQ-Brief) Using a Machine Learning Approach. *PubMed Central (NIH)*: `PMCID: PMC8993940`. *(Nivel C / validación psicométrica).*
+- Giménez, A., Luque, J. L., López-Zamora, M., & Fernández-Navas, M. (2015). A self-report questionnaire on reading-writing difficulties for adults (ATLAS). *Anales de Psicología*, 31(1), 109–119. *(Nivel C / validación en adultos de España).*
+- International Dyslexia Association (IDA) — *Dyslexia Screener for Adults (ARHQ)*: `https://dyslexiaida.org/screening-for-dyslexia/dyslexia-screener-for-adults/` *(Fuente institucional).*
+- Ley 27.306 (Argentina, 2016) y Decreto reglamentario 289/2018 — Abordaje integral e interdisciplinario de los sujetos que presentan Dificultades Específicas del Aprendizaje (DEA). *(Normativa oficial).*
 
 *Este artículo es informativo y no reemplaza la evaluación de un profesional de la salud.*
