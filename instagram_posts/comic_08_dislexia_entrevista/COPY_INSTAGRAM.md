@@ -16,25 +16,21 @@
   - `https://carinamalavolta-dev.github.io/blog/recursos/ig_dislexia_entrevista/04_entrevista_ideas.jpg`
 - **Artículo del blog relacionado:** `https://carinamalavolta-dev.github.io/blog/posts/dislexia-en-adultos-senales-y-cuestionario-ida/`
 
-## Copy aprobado en primera persona
+## Copy aprobado en primera persona pasado
 
-Una historia real:
+Tengo dislexia y durante mucho tiempo me costó muchísimo enfrentar las entrevistas de trabajo, a pesar de tener años de experiencia profesional, incluso liderando equipos y presentando resultados a la alta gerencia.
 
-“Tengo dislexia y me cuesta muchísimo enfrentar las entrevistas de trabajo, a pesar de tener varios años de experiencia profesional, incluso liderando equipos y presentando resultados a la alta gerencia.
+Una vez tuve una entrevista terrible. Se me secó muchísimo la boca, empecé a tartamudear, me costaba encontrar las palabras adecuadas y no podía comunicar mis ideas con claridad. En apenas 20 minutos, la persona que me entrevistaba ya me estaba preguntando si tenía alguna pregunta.
 
-Hoy tuve otra entrevista terrible. Se me secó muchísimo la boca, empecé a tartamudear, me costaba encontrar las palabras adecuadas y no podía comunicar mis ideas con claridad. En apenas 20 minutos, la persona que me entrevistaba ya me estaba preguntando si tenía alguna pregunta.
+Lo más frustrante era que yo sabía exactamente lo que quería decir, pero me costaba convertir mis ideas en oraciones coherentes. Cuando me preguntaron por qué quería volver a mi profesión anterior, tenía clarísimos mis motivos: la variedad del trabajo, interactuar con distintas personas, conversar sobre los hallazgos y resolver problemas. Sin embargo, en vez de conectar esas ideas en una respuesta estructurada, terminé mencionando cosas sin relación entre sí.
 
-Lo más frustrante es que muchas veces sé exactamente lo que quiero decir, pero me cuesta convertir mis ideas en oraciones coherentes. Cuando me preguntaron por qué quería volver a mi profesión anterior, sabía cuáles eran mis motivos: la variedad del trabajo, interactuar con distintas personas, conversar sobre los hallazgos y resolver problemas. Sin embargo, en vez de conectar esas ideas en una respuesta estructurada, terminé mencionando cosas sin relación entre sí.
+Solía prepararme demasiado para las entrevistas porque me daba miedo no poder expresarme bien. Pasaba horas practicando respuestas, pero después me enfocaba demasiado en recordar las palabras exactas. Cada vez que olvidaba una palabra o frase puntual, perdía el hilo y me ponía cada vez más nerviosa.
 
-Suelo prepararme demasiado para las entrevistas porque me da miedo no poder expresarme bien. Paso horas practicando respuestas, pero después me enfoco demasiado en recordar las palabras exactas. Cada vez que olvido una palabra o frase puntual, pierdo el hilo y me pongo cada vez más nervioso/a.
+En ese momento no sabía cuánto de eso se debía a la dislexia y cuánto a la ansiedad, pero esa combinación me estaba afectando seriamente la confianza y las oportunidades profesionales.
 
-No sé cuánto de esto se debe a la dislexia y cuánto a la ansiedad, pero esta combinación está afectando seriamente mi confianza y mis oportunidades profesionales.”
+Hoy sé que es muchísimo más común de lo que parece cuando hay dislexia y presión en una entrevista laboral, aunque tengas años de experiencia. No es falta de capacidad.
 
-—
-
-Es muy común que pase esto cuando hay dislexia y presión en una entrevista laboral, aunque tengas años de experiencia. No es falta de capacidad.
-
-Existen herramientas concretas para prepararte y transitar estas entrevistas sin depender de memorizar palabra por palabra. Mañana las vamos a postear acá.
+Existen herramientas concretas para prepararte y transitar estas entrevistas sin depender de memorizar palabra por palabra. Mañana las voy a postear acá.
 
 Guardá este post para no perdértelo mañana y contame si te pasó algo parecido 💬
 
