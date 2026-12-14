@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ficha corta para preparar una entrevista laboral · La Psicope Científica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF7F1;
+      --paper: #FFFFFF;
+      --panel: #F4EDE3;
+      --highlight: #F8E9E3;
+      --sage-bg: #E7F0EB;
+      --slate: #1F3A4A;
+      --ink: #25333B;
+      --muted: #5C6B73;
+      --coral: #A5543F;
+      --sage: #3F6F61;
+      --border: #E2D8CB;
+    }
+    * { box-sizing: border-box; }
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+    body {
+      margin: 0;
+      padding: 20px 14px 36px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.42;
+    }
+    .toolbar {
+      max-width: 794px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1.5px solid var(--coral);
+      background: var(--coral);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.secondary {
+      background: var(--paper);
+      color: var(--coral);
+    }
+    .sheet {
+      max-width: 794px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px 18px;
+      box-shadow: 0 4px 18px rgba(31, 58, 74, 0.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--slate);
+      margin-bottom: 12px;
+    }
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 2px;
+    }
+    h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 20px;
+      line-height: 1.18;
+      color: var(--slate);
+      margin: 0;
+    }
+    .brand {
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .brand strong {
+      color: var(--slate);
+      display: block;
+      font-size: 12px;
+    }
+    .phrase-box {
+      background: var(--highlight);
+      border-left: 4px solid var(--coral);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--slate);
+    }
+    .phrase-box .lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--coral);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .phrase-quote {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      margin: 0;
+    }
+    .section-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate);
+      margin: 0 0 7px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .anchors-section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .anchors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 9px;
+    }
+    .anchor-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      min-height: 82px;
+    }
+    .anchor-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--coral);
+      margin-bottom: 5px;
+      line-height: 1.25;
+    }
+    .mini-lines div {
+      border-bottom: 1px dashed #B8ACA0;
+      height: 17px;
+    }
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      background: #FFFFFF;
+    }
+    .card.prep { border-top: 3px solid var(--coral); }
+    .card.live { border-top: 3px solid var(--sage); }
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 11.8px;
+      line-height: 1.36;
+    }
+    .box-tick {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid var(--slate);
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .questions-box {
+      background: var(--sage-bg);
+      border: 1px solid #C0D5CA;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .line-field {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .line-field:last-child { margin-bottom: 0; }
+    .line-field strong {
+      color: var(--sage);
+      white-space: nowrap;
+    }
+    .fill-line {
+      flex: 1;
+      border-bottom: 1px dashed #92A89C;
+      height: 15px;
+    }
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-size: 10.2px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .toolbar { display: none !important; }
+      .sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn secondary" href="https://carinamalavolta-dev.github.io/blog/posts/herramientas-entrevista-laboral-dislexia/">← Volver al artículo del blog</a>
+    <button type="button" class="btn" onclick="window.print()">Imprimir o guardar en PDF (1 página A4)</button>
+  </div>
+
+  <main class="sheet">
+    <header class="header">
+      <div>
+        <div class="eyebrow">Guía práctica para dislexia en adultos</div>
+        <h1>Ficha corta para preparar una entrevista laboral</h1>
+      </div>
+      <div class="brand">
+        <strong>La Psicope Científica</strong>
+        Lic. Prof. Carina Malavolta<br />
+        @lapsicopecientifica
+      </div>
+    </header>
+
+    <div class="phrase-box">
+      <span class="lbl">Regla de oro antes de empezar:</span>
+      <p class="phrase-quote">“No memorices párrafos palabra por palabra: llevá 3 palabras clave por tema. Si olvidás una palabra exacta, tu idea sigue intacta.”</p>
+    </div>
+
+    <section class="anchors-section" aria-label="Tus 3 bloques de anclas">
+      <h2 class="section-title">Antes de entrar: tus 3 bloques de anclas (solo palabras clave, no guiones)</h2>
+      <div class="anchors-grid">
+        <div class="anchor-card">
+          <div class="anchor-title">1. Mi experiencia (3 palabras clave)</div>
+          <div class="mini-lines"><div></div><div></div><div></div></div>
+        </div>
+        <div class="anchor-card">
+          <div class="anchor-title">2. Logro (Situación → Qué hice → Resultado)</div>
+          <div class="mini-lines"><div></div><div></div><div></div></div>
+        </div>
+        <div class="anchor-card">
+          <div class="anchor-title">3. Por qué este puesto (3 motivos)</div>
+          <div class="mini-lines"><div></div><div></div><div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-cols" aria-label="Las 7 herramientas anti-bloqueo">
+      <div class="card prep">
+        <h2 class="section-title">Preparación inteligente</h2>
+        <ul class="check-list">
+          <li><span class="box-tick"></span><span><strong>1. Anclas de 3 palabras:</strong> reemplazá textos largos aprendidos de memoria por 3 sustantivos o verbos guía por respuesta.</span></li>
+          <li><span class="box-tick"></span><span><strong>2. Estructura 1-2-3:</strong> ordená cada ejemplo con el mismo mapa mental: <em>Situación → Qué hice → Qué cambió</em>.</span></li>
+          <li><span class="box-tick"></span><span><strong>3. Ensayo flexible en voz alta:</strong> contá el mismo logro de 2 maneras distintas (grabándote 60s) para soltar las frases rígidas.</span></li>
+        </ul>
+      </div>
+
+      <div class="card live">
+        <h2 class="section-title">Durante la entrevista</h2>
+        <ul class="check-list">
+          <li><span class="box-tick"></span><span><strong>4. Frases puente para ganar 3 segundos:</strong> <em>“Qué buena pregunta, te la ordeno en dos puntos...”</em> para recuperar el aire sin pánico.</span></li>
+          <li><span class="box-tick"></span><span><strong>5. Notas visibles en imprenta:</strong> decí con calma: <em>“Traje anotados dos puntos clave para no olvidar ningún ejemplo”</em>.</span></li>
+          <li><span class="box-tick"></span><span><strong>6. Bajar la activación física:</strong> vaso de agua a mano y exhalación larga antes de empezar a responder.</span></li>
+          <li><span class="box-tick"></span><span><strong>7. Pedir claridad sin disculparte de más:</strong> si la pregunta fue doble o extensa, dividila: <em>“¿Querés que empiece por A o por B?”</em>.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="questions-box" aria-label="Preguntas para el entrevistador">
+      <h2 class="section-title" style="color: var(--sage);">2 preguntas que quiero hacerle al entrevistador</h2>
+      <div class="line-field">
+        <strong>1.</strong>
+        <span class="fill-line"></span>
+      </div>
+      <div class="line-field">
+        <strong>2.</strong>
+        <span class="fill-line"></span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>
+        Basado en recomendaciones de British Dyslexia Association (BDA), Dyslexia Ireland, Livingston et al. (2018), Reid &amp; Green (2007) y Ley 27.306. Material educativo; no reemplaza evaluación clínica ni acompañamiento individual.
+      </span>
+      <span style="white-space:nowrap; text-align:right;">
+        <strong>carinamalavolta-dev.github.io/blog</strong><br />
+        WhatsApp: +54 11 6829 5601
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
